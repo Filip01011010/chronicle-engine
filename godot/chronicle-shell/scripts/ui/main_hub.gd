@@ -7,7 +7,7 @@ extends Node3D
 
 const WORLD_CATALOG := {
 	"sea_of_ash_and_bronze": {
-		"path": "res://../../worlds/sea_of_ash_and_bronze/world.json",
+		"path": "res://worlds/sea_of_ash_and_bronze/world.json",
 		"ground": Color(0.84, 0.72, 0.54),
 		"water_shallow": Color(0.14, 0.62, 0.74, 0.92),
 		"water_deep": Color(0.05, 0.24, 0.45, 0.98),
@@ -15,7 +15,7 @@ const WORLD_CATALOG := {
 		"sky": Color(0.55, 0.78, 0.95),
 	},
 	"canopy_of_salt_and_glass": {
-		"path": "res://../../worlds/canopy_of_salt_and_glass/world.json",
+		"path": "res://worlds/canopy_of_salt_and_glass/world.json",
 		"ground": Color(0.32, 0.68, 0.46),
 		"water_shallow": Color(0.18, 0.80, 0.72, 0.90),
 		"water_deep": Color(0.04, 0.36, 0.42, 0.98),
@@ -23,7 +23,7 @@ const WORLD_CATALOG := {
 		"sky": Color(0.45, 0.88, 0.92),
 	},
 	"the_brass_concordat": {
-		"path": "res://../../worlds/the_brass_concordat/world.json",
+		"path": "res://worlds/the_brass_concordat/world.json",
 		"ground": Color(0.44, 0.38, 0.35),
 		"water_shallow": Color(0.35, 0.32, 0.28, 0.94),
 		"water_deep": Color(0.16, 0.14, 0.14, 0.98),
@@ -31,7 +31,7 @@ const WORLD_CATALOG := {
 		"sky": Color(0.24, 0.20, 0.28),
 	},
 	"the_drift_between_rings": {
-		"path": "res://../../worlds/the_drift_between_rings/world.json",
+		"path": "res://worlds/the_drift_between_rings/world.json",
 		"ground": Color(0.52, 0.56, 0.58),
 		"water_shallow": Color(0.20, 0.58, 0.82, 0.90),
 		"water_deep": Color(0.06, 0.12, 0.22, 0.98),
@@ -39,7 +39,7 @@ const WORLD_CATALOG := {
 		"sky": Color(0.07, 0.09, 0.16),
 	},
 	"the_cartographers_wake": {
-		"path": "res://../../worlds/the_cartographers_wake/world.json",
+		"path": "res://worlds/the_cartographers_wake/world.json",
 		"ground": Color(0.76, 0.68, 0.58),
 		"water_shallow": Color(0.72, 0.80, 0.82, 0.90),
 		"water_deep": Color(0.32, 0.44, 0.52, 0.98),
@@ -47,7 +47,7 @@ const WORLD_CATALOG := {
 		"sky": Color(0.68, 0.78, 0.86),
 	},
 	"station_meridian": {
-		"path": "res://../../worlds/station_meridian/world.json",
+		"path": "res://worlds/station_meridian/world.json",
 		"ground": Color(0.86, 0.90, 0.95),
 		"water_shallow": Color(0.18, 0.34, 0.42, 0.94),
 		"water_deep": Color(0.05, 0.11, 0.18, 0.99),

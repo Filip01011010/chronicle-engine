@@ -1,0 +1,363 @@
+{
+  "manifest": {
+    "world_id": "the_brass_concordat",
+    "title": "The Brass Concordat",
+    "subtitle": "Guild Politics, Empirical Alchemy & Clockwork Intrigue",
+    "era": "Alternate 1624 — Free Principality of Vespera",
+    "enabled_modules": [
+      "Mod_Alchemy_Workbench",
+      "Mod_Clockwork_Repair",
+      "Mod_Printing_Press",
+      "Mod_Urban_Stealth"
+    ],
+    "starting_location": "alchemist_alley",
+    "starting_items": [
+      "quicksilver_rain_wash",
+      "lead_satire_plate",
+      "brass_loupe"
+    ],
+    "time_slots": ["dawn", "guild_noon", "vespers", "midnight_chime"],
+    "max_rumor_hops": 2,
+    "rumor_hop_decay": 0.65,
+    "social_axes": [
+      { "id": "patronage", "label": "Guild Patronage", "min": -100, "max": 100, "default": 10 },
+      { "id": "trust", "label": "Trust", "min": -100, "max": 100, "default": 5 },
+      { "id": "notoriety", "label": "Street Notoriety", "min": 0, "max": 100, "default": 10 },
+      { "id": "debt", "label": "Civic Debt", "min": -100, "max": 100, "default": 0 },
+      { "id": "heresy", "label": "Censor Suspicion", "min": 0, "max": 100, "default": 5 }
+    ],
+    "world_vars": [
+      { "id": "censor_crackdown", "label": "Censor Patrol Alert Level", "initial": 1 },
+      { "id": "parliament_gears_revealed", "label": "Watchmakers' Parliament Exposed", "initial": false },
+      { "id": "guild_unrest", "label": "Apprentice Guild Unrest", "initial": 20 }
+    ],
+    "locations": [
+      {
+        "id": "alchemist_alley",
+        "name": "Copper-Kettle Alley",
+        "description": "Crooked timbered workshops smelling of sulfur, ink, and roasted chestnuts beneath the Grand Astrolabe.",
+        "connected_to": ["blind_judge_square", "printing_cellar"],
+        "lore_clues": ["banned_anatomy_marginalia", "censor_edict_broadsheet"]
+      },
+      {
+        "id": "blind_judge_square",
+        "name": "Square of the Blind Judge",
+        "description": "Candlelit plaza dominated by a gilded bronze statue whose eyes catch the first rays of dawn.",
+        "connected_to": ["alchemist_alley", "printing_cellar"],
+        "lore_clues": ["watchmakers_parliament_myth"]
+      },
+      {
+        "id": "printing_cellar",
+        "name": "The Ink-Stained Cellar",
+        "description": "Clattering wooden presses hidden behind wine casks where pamphleteers print unlicensed astronomy charts.",
+        "connected_to": ["alchemist_alley", "blind_judge_square"],
+        "lore_clues": ["kaspar_debt_bond"]
+      }
+    ],
+    "factions": [
+      { "id": "apprentice_printers", "name": "Free Press & Apprentices", "ethos": "Knowledge belongs to the city, not sealed ledgers." },
+      { "id": "censors_guild", "name": "Office of the Censors", "ethos": "Regulate every alembic, clock gear, and printed page." },
+      { "id": "watchmakers", "name": "Hidden Watchmakers", "ethos": "Keep Vespera's Great Clock running beyond politics." }
+    ],
+    "action_verbs": [
+      "ENTER_LOCATION",
+      "APPLY_WASH",
+      "PRINT_PAMPHLET",
+      "REPAIR_CLOCKWORK"
+    ]
+  },
+  "lore": {
+    "initially_discovered": ["era_brass_concordat"],
+    "nodes": [
+      {
+        "id": "era_brass_concordat",
+        "title": "The Concordat of 1590",
+        "kind": "era",
+        "summary": "Vespera's seven Guilds share civic power under the shadow of a working alchemical-astronomical clocktower.",
+        "excerpt": "When the Great Astrolabe skips a beat, the guilds reach for their knives and inkwells.",
+        "tags": ["history", "guilds"]
+      },
+      {
+        "id": "truth_kaspar_informant",
+        "title": "Landlord Kaspar's Secret Bond",
+        "kind": "historical_event",
+        "summary": "Kindly landlord Master Kaspar pays off his bankrupt foundry debt by slipping Censor Velek copies of his tenants' alchemical notes.",
+        "excerpt": "Bond #412: Remit two workshop journals per lunar cycle to Inquisitor Velek.",
+        "tags": ["truth", "conspiracy"]
+      },
+      {
+        "id": "censor_edict_broadsheet",
+        "title": "Edict Against Foreign Spies",
+        "kind": "belief",
+        "summary": "Censors claim workshop raids are caused by rival Venetian spies rather than local landlord informants.",
+        "excerpt": "Report any strange accent near the presses; your neighbors are your shield.",
+        "tags": ["belief", "propaganda"]
+      },
+      {
+        "id": "banned_anatomy_marginalia",
+        "title": "Banned Marginalia of the First Guildmaster",
+        "kind": "chronicle",
+        "summary": "Handwritten note in a forbidden folio describing how to strip false gilding from the Blind Judge statue.",
+        "excerpt": "Wash the Blind Judge's bronze eyes with quicksilver-rainwater at dawn to uncover the gears of the hidden Parliament.",
+        "tags": ["clue", "alchemy"]
+      },
+      {
+        "id": "watchmakers_parliament_myth",
+        "title": "The Subterranean Watchmakers' Parliament",
+        "kind": "ritual",
+        "summary": "An underground chamber of master clockmakers reachable only through engraved coordinates hidden beneath gilding.",
+        "excerpt": "Beneath the false gold shine forty-two brass teeth pointing straight down.",
+        "tags": ["ritual", "secret"]
+      },
+      {
+        "id": "kaspar_debt_bond",
+        "title": "Signed Censor Debt Bond",
+        "kind": "artifact",
+        "summary": "A wax-sealed debt ledger tucked inside a press crate linking Master Kaspar to Censor Velek.",
+        "excerpt": "Debtor: Kaspar of Copper-Kettle Alley. Creditor: Office of Censor Velek.",
+        "tags": ["evidence", "debt"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "censor_edict_broadsheet",
+        "to": "truth_kaspar_informant",
+        "kind": "believes_distortion_of",
+        "note": "Blames foreign spies to conceal local landlord informants."
+      },
+      {
+        "from": "banned_anatomy_marginalia",
+        "to": "watchmakers_parliament_myth",
+        "kind": "foreshadows",
+        "note": "Explains the dawn quicksilver-rainwater statue wash."
+      },
+      {
+        "from": "kaspar_debt_bond",
+        "to": "truth_kaspar_informant",
+        "kind": "foreshadows",
+        "note": "Proves Kaspar is indebted to Censor Velek."
+      }
+    ]
+  },
+  "world_state": {
+    "ripple_rules": [
+      {
+        "id": "unrest_triggers_crackdown",
+        "description": "Apprentice unrest exceeds 45 -> Censors seal the alley bridges 1 day later!",
+        "when": { "type": "int_gte", "var": "guild_unrest", "value": 45 },
+        "delay_days": 1,
+        "one_shot": true,
+        "mutations": [
+          { "type": "add_int", "var": "censor_crackdown", "delta": 3 }
+        ],
+        "faction_social_effects": [
+          {
+            "faction_id": "censors_guild",
+            "axis": "heresy",
+            "delta": 25,
+            "reason": "Unrest traced back to unlicensed presses"
+          }
+        ]
+      }
+    ]
+  },
+  "social": {
+    "npcs": [
+      {
+        "id": "master_kaspar",
+        "name": "Master Kaspar",
+        "role": "Alley Landlord & Retired Founder",
+        "faction_id": "apprentice_printers",
+        "location_id": "alchemist_alley",
+        "schedule": {
+          "dawn": "alchemist_alley",
+          "guild_noon": "blind_judge_square",
+          "vespers": "alchemist_alley",
+          "midnight_chime": "blind_judge_square"
+        },
+        "bio": "Generous landlord who rents cheap workshop lofts—desperately hiding a crushing Censor debt.",
+        "initial_stats": { "patronage": 20, "trust": 25, "notoriety": 5, "debt": 10, "heresy": 0 },
+        "belief_lore_id": "censor_edict_broadsheet",
+        "action_reactions": []
+      },
+      {
+        "id": "playwright_clara",
+        "name": "Clara Vane",
+        "role": "Satirist & Pamphlet Printer",
+        "faction_id": "apprentice_printers",
+        "location_id": "printing_cellar",
+        "bio": "Fearless writer printing razor-sharp pamphlets exposing guild monopolies.",
+        "initial_stats": { "patronage": 5, "trust": 20, "notoriety": 25, "debt": 0, "heresy": 15 },
+        "action_reactions": []
+      },
+      {
+        "id": "censor_velek",
+        "name": "Inquisitor-Censor Velek",
+        "role": "Chief Guild Censor",
+        "faction_id": "censors_guild",
+        "location_id": "blind_judge_square",
+        "bio": "Methodical bureaucrat collecting leverage over Vespera's artisans.",
+        "initial_stats": { "patronage": 15, "trust": 0, "notoriety": 15, "debt": 0, "heresy": 15 },
+        "action_reactions": []
+      }
+    ],
+    "relations": [
+      {
+        "from_npc": "playwright_clara",
+        "to_npc": "censor_velek",
+        "kind": "rival",
+        "ripple_weight": -0.7,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "playwright_clara",
+        "to_npc": "master_kaspar",
+        "kind": "faction_peer",
+        "ripple_weight": 0.5,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "master_kaspar",
+        "to_npc": "censor_velek",
+        "kind": "secret_ally",
+        "ripple_weight": 0.8,
+        "delay_days": 1,
+        "hidden": true
+      }
+    ]
+  },
+  "dialogues": [
+    {
+      "id": "clara_press_talk",
+      "title": "Midnight Ink in the Cellar",
+      "npc_id": "playwright_clara",
+      "entry_node": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "speaker_npc": "playwright_clara",
+          "text": "Keep your voice down, apprentice. Every third workshop in Copper-Kettle Alley gets raided before sunrise lately.",
+          "options": [
+            {
+              "id": "offer_ink",
+              "label": "Offer her your quick-drying alchemical ink.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "playwright_clara", "axis": "trust", "delta": 20, "reason": "Supplied quick-dry alchemical ink", "propagate_ripples": true }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "silent_triggers": [
+    {
+      "id": "silent_blind_judge_gears",
+      "title": "Eyes of the Blind Judge",
+      "lore_node_id": "watchmakers_parliament_myth",
+      "ordered": false,
+      "steps": [
+        {
+          "verb": "APPLY_WASH",
+          "target": "blind_judge_statue",
+          "item": "quicksilver_rain_wash",
+          "location": "blind_judge_square",
+          "time_slot": "dawn"
+        }
+      ],
+      "intentional_narration": "Just as the banned marginalia foretold, the quicksilver wash strips the bronze gilding in the dawn light—exposing rotating gear-teeth and sliding open the cobblestone stairwell to the Watchmakers' Parliament!",
+      "accidental_narration": "As your alchemical wash touches the statue's gilded eyes at sunrise, the metal dissolves with a crisp chime—a hidden cobblestone trapdoor clicks open beneath your boots!",
+      "effects": [
+        { "type": "set_world_var", "var": "parliament_gears_revealed", "value": true },
+        { "type": "discover_lore", "lore_id": "watchmakers_parliament_myth" },
+        { "type": "set_quest_state", "quest": "watchmakers_parliament", "state": "active" },
+        { "type": "change_npc_stat", "npc": "playwright_clara", "axis": "trust", "delta": 25, "reason": "Uncovered the Watchmakers' hidden vault", "propagate_ripples": true }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "satire_broadsheet_press",
+      "title": "The Satire of the Copper Clock",
+      "kind": "main_quest",
+      "npc_id": "playwright_clara",
+      "location_id": "printing_cellar",
+      "priority": 100,
+      "repeatable": false,
+      "prompt": "Clara has carved a biting satire exposing the Censors' rigged tin-and-mercury guild auctions. Printing it will shake Vespera.",
+      "condition": { "type": "day_gte", "day": 1 },
+      "choices": [
+        {
+          "id": "print_the_satire",
+          "label": "Run 500 broadsheets before dawn and slip them under guild doors",
+          "outcome_text": "By noon half of Vespera is laughing—Clara's trust soars while Censor patrols tighten.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "playwright_clara", "axis": "trust", "delta": 35, "reason": "Printed the Copper Clock satire", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "playwright_clara", "axis": "notoriety", "delta": 25, "reason": "Lit up the streets with forbidden print", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "guild_unrest", "delta": 30 }
+          ]
+        },
+        {
+          "id": "hand_plate_to_censors",
+          "label": "Turn the lead satire plate over to Censor Velek for Guild Patronage",
+          "outcome_text": "Velek stamps your workshop license in gold wax, while Clara's cellar goes dark.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "censor_velek", "axis": "patronage", "delta": 40, "reason": "Surrendered subversive printing plate", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "censor_crackdown", "delta": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clara_bond_discovery",
+      "title": "Clara's Stolen Censor Ledger",
+      "kind": "npc_side_quest",
+      "npc_id": "playwright_clara",
+      "location_id": "printing_cellar",
+      "priority": 80,
+      "repeatable": false,
+      "prompt": "With high Trust and Street Notoriety, Clara slides a stolen wax-sealed debt ledger across the printing table.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "npc_stat_gte", "npc": "playwright_clara", "axis": "trust", "value": 50 },
+          { "type": "npc_stat_gte", "npc": "playwright_clara", "axis": "notoriety", "value": 40 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "read_debt_bond",
+          "label": "Break the wax seal and check who has been informing on Copper-Kettle Alley",
+          "outcome_text": "The debtor's neat foundry seal belongs to your own kindly landlord—Master Kaspar!",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "kaspar_debt_bond" },
+            { "type": "discover_lore", "lore_id": "truth_kaspar_informant" }
+          ]
+        }
+      ]
+    }
+  ],
+  "plot_twists": [
+    {
+      "id": "twist_kaspar_censor_debt",
+      "title": "The Landlord's Wax Seal",
+      "secret_from_npc": "master_kaspar",
+      "secret_to_npc": "censor_velek",
+      "condition": {
+        "type": "any",
+        "conditions": [
+          { "type": "lore_discovered", "lore_id": "truth_kaspar_informant" },
+          { "type": "world_var_gte", "var": "censor_crackdown", "value": 4 }
+        ]
+      },
+      "reveal_narration": "As the midnight bells toll, you catch kindly Master Kaspar handing a bundle of copied apprentice notebooks to Censor Velek's courier—his bankrupt foundry debt made him Vespera's quietest spy.",
+      "effects": [
+        { "type": "set_quest_state", "quest": "reckoning_in_vespera", "state": "active" },
+        { "type": "change_npc_stat", "npc": "master_kaspar", "axis": "trust", "delta": -45, "reason": "Caught passing notes to the Censors", "propagate_ripples": false }
+      ]
+    }
+  ]
+}

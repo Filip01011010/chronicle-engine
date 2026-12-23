@@ -202,3 +202,57 @@ fn step_report_to_json(report: &StepReport) -> String {
     );
     JsonValue::Object(map).to_json_string()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::path::PathBuf;
+
+    fn load_bridge(world_rel: &str) -> ChronicleBridge {
+        let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        path.pop(); // crates/
+        path.pop(); // workspace root
+        path.push(world_rel);
+        let data = fs::read_to_string(&path).expect("world file should exist");
+        ChronicleBridge::load_world_json(&data).expect("bridge should load world")
+    }
+
+    #[test]
+    fn bridge_handles_dialogue_schedule_and_save_roundtrip() {
+        let mut bridge = load_bridge("worlds/canopy_of_salt_and_glass/world.json");
+        assert_eq!(bridge.world_id(), "canopy_of_salt_and_glass");
+        assert_eq!(bridge.current_time_slot(), "sun_rise");
+
+        // At sun_rise, both Sable and Lin are scheduled at mangrove_terrace
+        let npcs_json = bridge.npcs_at_current_location_json();
+        let npcs = chronicle_json::parse(&npcs_json).unwrap();
+        assert_eq!(npcs.as_array().unwrap().len(), 2);
+
+        // Start branching dialogue through the bridge JSON API
+        let dlg_json = bridge.start_dialogue_json("sable_terrace_chat").unwrap();
+        let dlg = chronicle_json::parse(&dlg_json).unwrap();
+        assert_eq!(dlg.get("node_id").and_then(JsonValue::as_str), Some("greet"));
+
+        let step_json = bridge.choose_dialogue_option_json("ask_coral").unwrap();
+        let step = chronicle_json::parse(&step_json).unwrap();
+        assert_eq!(
+            step.get("dialogue")
+                .and_then(|d| d.get("node_id"))
+                .and_then(JsonValue::as_str),
+            Some("evasive")
+        );
+
+        // Advance time slot -> Lin moves to glass_spire_rooftops, Sable to luminous_kelp_reef
+        bridge.advance_time_slot_json();
+        assert_eq!(bridge.current_time_slot(), "zenith_tide");
+        let after_npcs = chronicle_json::parse(&bridge.npcs_at_current_location_json()).unwrap();
+        assert_eq!(after_npcs.as_array().unwrap().len(), 0);
+
+        // Export & re-import save JSON
+        let save_blob = bridge.export_save_json();
+        let mut reloaded = load_bridge("worlds/canopy_of_salt_and_glass/world.json");
+        reloaded.import_save_json(&save_blob).unwrap();
+        assert_eq!(reloaded.current_time_slot(), "zenith_tide");
+    }
+}

@@ -1,0 +1,356 @@
+{
+  "manifest": {
+    "world_id": "the_drift_between_rings",
+    "title": "The Drift Between Rings",
+    "subtitle": "Multi-Era Civilization Inside a Forgotten Generation Megastructure",
+    "era": "Year 812 Post-Launch — Habitat Ring Ouroboros-9",
+    "enabled_modules": [
+      "Mod_Bulkhead_Traversal",
+      "Mod_ZeroG_Tether",
+      "Mod_Ship_Systems",
+      "Mod_Hazard_Survival"
+    ],
+    "starting_location": "agrarian_valley_ring",
+    "starting_items": [
+      "bulkhead_override_key",
+      "magnetic_tether",
+      "breaker_wrench"
+    ],
+    "time_slots": ["sun_cycle_on", "mid_shift", "dusk_calibration", "night_dim"],
+    "max_rumor_hops": 2,
+    "rumor_hop_decay": 0.65,
+    "social_axes": [
+      { "id": "solidarity", "label": "Ring Solidarity", "min": -100, "max": 100, "default": 10 },
+      { "id": "trust", "label": "Trust", "min": -100, "max": 100, "default": 5 },
+      { "id": "tech_literacy", "label": "Tech Literacy", "min": 0, "max": 100, "default": 15 },
+      { "id": "fear", "label": "Fear", "min": 0, "max": 100, "default": 5 },
+      { "id": "loyalty", "label": "Faction Loyalty", "min": -100, "max": 100, "default": 0 }
+    ],
+    "world_vars": [
+      { "id": "agrarian_water_pressure", "label": "Valley Irrigation Pressure", "initial": 55 },
+      { "id": "reactor_heat", "label": "Fusion Spine Thermal Load", "initial": 40 },
+      { "id": "founder_tram_unlocked", "label": "Founder Maintenance Tram Unlocked", "initial": false }
+    ],
+    "locations": [
+      {
+        "id": "agrarian_valley_ring",
+        "name": "Sun-Valley Agrarian Ring",
+        "description": "Terraced barley fields curving overhead into mist beneath rhythmic artificial sunlamps.",
+        "connected_to": ["fusion_spine_monastery", "outer_hull_catwalk"],
+        "lore_clues": ["outer_hull_placard", "monastery_liturgy_scroll"]
+      },
+      {
+        "id": "fusion_spine_monastery",
+        "name": "Fusion Spine Sanctum",
+        "description": "Sterile titanium cloisters where Maintenance Monks chant reactor schematics as sacred liturgy.",
+        "connected_to": ["agrarian_valley_ring", "outer_hull_catwalk"],
+        "lore_clues": ["deceleration_telemetry_chip"]
+      },
+      {
+        "id": "outer_hull_catwalk",
+        "name": "Outer Hull Zero-G Catwalk",
+        "description": "Rusted star-lit girders overlooking deep space where tether-scavengers salvage micrometeorite ore.",
+        "connected_to": ["agrarian_valley_ring", "fusion_spine_monastery"],
+        "lore_clues": ["founder_tram_protocol"]
+      }
+    ],
+    "factions": [
+      { "id": "valley_yeomen", "name": "Valley Farmers", "ethos": "Feed the rings; distrust the metal priests above." },
+      { "id": "spine_monks", "name": "Order of the Fusion Spine", "ethos": "Preserve the Sacred Schematics and thermal equilibrium." },
+      { "id": "hull_scavengers", "name": "Zero-G Hull Clans", "ethos": "Freedom on the tether; trade air and scrap on equal terms." }
+    ],
+    "action_verbs": [
+      "ENTER_LOCATION",
+      "KILL_SUNLAMP",
+      "REROUTE_VALVE",
+      "TETHER_SALVAGE"
+    ]
+  },
+  "lore": {
+    "initially_discovered": ["era_year_812"],
+    "nodes": [
+      {
+        "id": "era_year_812",
+        "title": "Eight Centuries in the Dark",
+        "kind": "era",
+        "summary": "Ouroboros-9 has drifted so long that its lower rings live as feudal farmers while its core treats engineering manuals as scripture.",
+        "excerpt": "Nobody remembers Earth's coordinates—only that the sky curves upward and the pipes must never run dry.",
+        "tags": ["history", "scifi"]
+      },
+      {
+        "id": "truth_deliberate_braking",
+        "title": "The Unspoken Deceleration Pact",
+        "kind": "historical_event",
+        "summary": "Preceptor Orin and Scavenger Queen Nyx have been secretly firing attitude thrusters together to brake Ouroboros-9 toward an uncharted habitable moon.",
+        "excerpt": "Braking burn #47 complete; do not inform the Valley until orbital capture is irreversible.",
+        "tags": ["truth", "conspiracy"]
+      },
+      {
+        "id": "monastery_liturgy_scroll",
+        "title": "Canticle of Eternal Drift",
+        "kind": "belief",
+        "summary": "Monastery hymns insist Ouroboros-9 was built to sail forever and has no destination.",
+        "excerpt": "Blessed is the turning ring; cursed are those who dream of solid ground.",
+        "tags": ["belief", "myth"]
+      },
+      {
+        "id": "outer_hull_placard",
+        "title": "Faded Blackout Calibration Placard",
+        "kind": "chronicle",
+        "summary": "An aluminum Founder-era warning plate explaining how to summon the sealed diagnostic railcar.",
+        "excerpt": "EMERGENCY ACCESS: Kill Valley Sunlamp #3 during the 2-minute Dusk Calibration window to call Founder Tram 01.",
+        "tags": ["clue", "manual"]
+      },
+      {
+        "id": "founder_tram_protocol",
+        "title": "Founder Maintenance Tram 01",
+        "kind": "ritual",
+        "summary": "Cutting Sunlamp #3 during Dusk Calibration opens the hidden granary bulkhead and recalls the Founders' bridge tram.",
+        "excerpt": "Steel teeth slide apart behind sacks of barley, revealing clean white rails untouched for 800 years.",
+        "tags": ["ritual", "secret"]
+      },
+      {
+        "id": "deceleration_telemetry_chip",
+        "title": "Braking-Burn Telemetry Wafer",
+        "kind": "artifact",
+        "summary": "Encrypted spine log showing coordinated valve drops between the Fusion Monastery and the Outer Hull.",
+        "excerpt": "Co-signed: Preceptor Orin & Hull-Lead Nyx — Delta-V target: 42 days.",
+        "tags": ["evidence", "ship"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "monastery_liturgy_scroll",
+        "to": "truth_deliberate_braking",
+        "kind": "believes_distortion_of",
+        "note": "Public liturgy claims eternal drift while leadership secretly brakes for orbit."
+      },
+      {
+        "from": "outer_hull_placard",
+        "to": "founder_tram_protocol",
+        "kind": "foreshadows",
+        "note": "Explains killing Sunlamp #3 during dusk_calibration."
+      },
+      {
+        "from": "deceleration_telemetry_chip",
+        "to": "truth_deliberate_braking",
+        "kind": "foreshadows",
+        "note": "Telemetry wafer links Orin and Nyx."
+      }
+    ]
+  },
+  "world_state": {
+    "ripple_rules": [
+      {
+        "id": "reactor_overheat_ripple",
+        "description": "Fusion Spine thermal load exceeds 65 -> coolant alarms chime across the Monastery 1 day later!",
+        "when": { "type": "int_gte", "var": "reactor_heat", "value": 65 },
+        "delay_days": 1,
+        "one_shot": true,
+        "mutations": [
+          { "type": "add_int", "var": "agrarian_water_pressure", "delta": -15 }
+        ],
+        "faction_social_effects": [
+          {
+            "faction_id": "spine_monks",
+            "axis": "fear",
+            "delta": 20,
+            "reason": "Thermal spike frightened the Spine novices"
+          }
+        ]
+      }
+    ]
+  },
+  "social": {
+    "npcs": [
+      {
+        "id": "preceptor_orin",
+        "name": "Preceptor Orin",
+        "role": "High Maintenance Monk",
+        "faction_id": "spine_monks",
+        "location_id": "fusion_spine_monastery",
+        "schedule": {
+          "sun_cycle_on": "fusion_spine_monastery",
+          "mid_shift": "fusion_spine_monastery",
+          "dusk_calibration": "outer_hull_catwalk",
+          "night_dim": "fusion_spine_monastery"
+        },
+        "bio": "Serene keeper of the Fusion Spine who understands far more physics than he admits in sermons.",
+        "initial_stats": { "solidarity": 10, "trust": 10, "tech_literacy": 40, "fear": 5, "loyalty": 15 },
+        "belief_lore_id": "monastery_liturgy_scroll",
+        "action_reactions": []
+      },
+      {
+        "id": "yeoman_bren",
+        "name": "Yeoman Bren",
+        "role": "Valley Irrigation Steward",
+        "faction_id": "valley_yeomen",
+        "location_id": "agrarian_valley_ring",
+        "bio": "Stubborn agrarian leader trying to keep terraced crops alive through mysterious pressure drops.",
+        "initial_stats": { "solidarity": 25, "trust": 15, "tech_literacy": 5, "fear": 10, "loyalty": 20 },
+        "action_reactions": []
+      },
+      {
+        "id": "hull_queen_nyx",
+        "name": "Nyx of the Tether",
+        "role": "Outer-Hull Scavenger Lead",
+        "faction_id": "hull_scavengers",
+        "location_id": "outer_hull_catwalk",
+        "bio": "Sharp zero-G navigator who reads star-drift through cracked visor glass.",
+        "initial_stats": { "solidarity": 20, "trust": 10, "tech_literacy": 35, "fear": 0, "loyalty": 10 },
+        "action_reactions": []
+      }
+    ],
+    "relations": [
+      {
+        "from_npc": "yeoman_bren",
+        "to_npc": "preceptor_orin",
+        "kind": "rival",
+        "ripple_weight": -0.5,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "preceptor_orin",
+        "to_npc": "hull_queen_nyx",
+        "kind": "secret_ally",
+        "ripple_weight": 0.85,
+        "delay_days": 1,
+        "hidden": true
+      }
+    ]
+  },
+  "dialogues": [
+    {
+      "id": "orin_spine_audience",
+      "title": "Beside the Cooling Conduits",
+      "npc_id": "preceptor_orin",
+      "entry_node": "open",
+      "nodes": [
+        {
+          "id": "open",
+          "speaker_npc": "preceptor_orin",
+          "text": "Runner, you carry valley dust into the Spine. Tell me—have the farmers noticed the stars drifting slower?",
+          "options": [
+            {
+              "id": "mention_braking",
+              "label": "Ask why the Fusion Spine coolant keeps dropping at Dusk Calibration.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "preceptor_orin", "axis": "tech_literacy", "delta": 20, "reason": "Spotted the dusk coolant anomaly", "propagate_ripples": true }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "silent_triggers": [
+    {
+      "id": "silent_founder_tram",
+      "title": "Blackout Calibration: Tram 01",
+      "lore_node_id": "founder_tram_protocol",
+      "ordered": false,
+      "steps": [
+        {
+          "verb": "KILL_SUNLAMP",
+          "target": "sunlamp_3",
+          "item": "breaker_wrench",
+          "location": "agrarian_valley_ring",
+          "time_slot": "dusk_calibration"
+        }
+      ],
+      "intentional_narration": "Matching the faded hull placard, you cut Valley Sunlamp #3 during Dusk Calibration. Behind the granary sacks, an eight-hundred-year-old bulkhead hisses open—Founder Tram 01 glides to a halt with its cabin lights glowing!",
+      "accidental_narration": "As your wrench trips Sunlamp #3 right as dusk falls, the granary wall behind you groans—ancient white alloy doors part to reveal a spotless Founder-era railcar waiting silently on glowing rails!",
+      "effects": [
+        { "type": "set_world_var", "var": "founder_tram_unlocked", "value": true },
+        { "type": "discover_lore", "lore_id": "founder_tram_protocol" },
+        { "type": "discover_lore", "lore_id": "deceleration_telemetry_chip" },
+        { "type": "set_quest_state", "quest": "bridge_of_the_founders", "state": "active" }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "valve_pressure_crisis",
+      "title": "The Shared Coolant Main",
+      "kind": "main_quest",
+      "npc_id": "yeoman_bren",
+      "location_id": "agrarian_valley_ring",
+      "priority": 100,
+      "repeatable": false,
+      "prompt": "The Valley's barley terraces are drying out while the Fusion Spine demands full coolant pressure for an unexplained burn.",
+      "condition": { "type": "day_gte", "day": 1 },
+      "choices": [
+        {
+          "id": "divert_to_valley",
+          "label": "Open the irrigation sluice for Yeoman Bren's fields (spiking Spine heat)",
+          "outcome_text": "Water cascades across the dry terraces—Bren pledges Valley solidarity as reactor temperature climbs two rings up.",
+          "effects": [
+            { "type": "add_world_var_int", "var": "agrarian_water_pressure", "delta": 25 },
+            { "type": "add_world_var_int", "var": "reactor_heat", "delta": 30 },
+            { "type": "change_npc_stat", "npc": "yeoman_bren", "axis": "solidarity", "delta": 35, "reason": "Saved the Valley harvest", "propagate_ripples": true }
+          ]
+        },
+        {
+          "id": "hold_for_spine",
+          "label": "Preserve coolant pressure for Preceptor Orin's Spine Sanctum",
+          "outcome_text": "Orin bows in quiet respect for your technical discipline, opening the monastery's inner data shelves.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "preceptor_orin", "axis": "trust", "delta": 35, "reason": "Protected Fusion Spine stability", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "preceptor_orin", "axis": "tech_literacy", "delta": 25, "reason": "Understood thermal load limits", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "agrarian_water_pressure", "delta": -15 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orin_telemetry_confession",
+      "title": "Orin's Unsealed Telemetry Wafer",
+      "kind": "npc_side_quest",
+      "npc_id": "preceptor_orin",
+      "location_id": "fusion_spine_monastery",
+      "priority": 85,
+      "repeatable": false,
+      "prompt": "Because you earned Orin's Trust and demonstrated high Tech Literacy, he hands you an unsealed telemetry wafer.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "npc_stat_gte", "npc": "preceptor_orin", "axis": "trust", "value": 40 },
+          { "type": "npc_stat_gte", "npc": "preceptor_orin", "axis": "tech_literacy", "value": 55 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "read_braking_plan",
+          "label": "Decode the ship's true trajectory on the Spine console",
+          "outcome_text": "Ouroboros-9 isn't drifting forever—Orin and Hull Queen Nyx are braking toward a green ocean moon!",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "truth_deliberate_braking" }
+          ]
+        }
+      ]
+    }
+  ],
+  "plot_twists": [
+    {
+      "id": "twist_braking_pact",
+      "title": "Landfall After Eight Centuries",
+      "secret_from_npc": "preceptor_orin",
+      "secret_to_npc": "hull_queen_nyx",
+      "condition": {
+        "type": "any",
+        "conditions": [
+          { "type": "lore_discovered", "lore_id": "truth_deliberate_braking" },
+          { "type": "world_var_eq", "var": "founder_tram_unlocked", "value": true },
+          { "type": "world_var_gte", "var": "reactor_heat", "value": 65 }
+        ]
+      },
+      "reveal_narration": "A blue-green horizon fills the Outer Hull viewport! Preceptor Orin and Scavenger Queen Nyx were never enemies—they have been secretly braking Ouroboros-9 together for thirty years to bring all three rings home to a new world.",
+      "effects": [
+        { "type": "set_quest_state", "quest": "choose_the_landing", "state": "active" },
+        { "type": "change_npc_stat", "npc": "hull_queen_nyx", "axis": "solidarity", "delta": 40, "reason": "Shared the truth of landfall", "propagate_ripples": false }
+      ]
+    }
+  ]
+}

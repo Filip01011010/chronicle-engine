@@ -205,10 +205,9 @@ impl SocialGraph {
                 axis: axis.to_string(),
                 delta,
             });
-            let hop_tag = if current_hop > 0 {
-                format!(" [hop {}]", current_hop)
-            } else {
-                String::new()
+            let hop_tag = match source {
+                MemorySource::RumorFromNpc { hop, .. } => format!(" [hop {}]", hop),
+                _ => String::new(),
             };
             logs.push(format!(
                 "[Social{}] {} ({}): {} {:+} -> {} ({})",
