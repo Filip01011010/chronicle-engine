@@ -15,4 +15,17 @@ func is_enabled_for_world(manifest: Dictionary) -> bool:
 
 
 func emit_semantic_action(verb: String, target: String = "", item: String = "") -> Dictionary:
-	return ChronicleRuntime.emit_action(verb, target, item)
+	var runtime := _get_runtime()
+	if runtime == null:
+		push_error("[ChronicleModule] ChronicleRuntime autoload not found in SceneTree.")
+		return {}
+	return runtime.call(&"emit_action", verb, target, item)
+
+
+func _get_runtime() -> Node:
+	if is_inside_tree():
+		return get_node_or_null("/root/ChronicleRuntime")
+	var loop := Engine.get_main_loop()
+	if loop is SceneTree:
+		return (loop as SceneTree).root.get_node_or_null("ChronicleRuntime")
+	return null
