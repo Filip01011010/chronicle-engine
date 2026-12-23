@@ -1,0 +1,8 @@
+[package]
+name = "chronicle-json"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-dependency, memory-safe RFC 8259 JSON parser and serializer for Chronicle Engine."
+
+[dependencies]

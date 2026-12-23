@@ -1,0 +1,356 @@
+{
+  "manifest": {
+    "world_id": "the_cartographers_wake",
+    "title": "The Cartographer's Wake",
+    "subtitle": "Drifting Continents, Nomadic Diplomacy & Living Maps",
+    "era": "Third Drift Cycle — The Shifting Pale",
+    "enabled_modules": [
+      "Mod_Kite_Caravan",
+      "Mod_Live_Cartography",
+      "Mod_Tectonic_Drift",
+      "Mod_Camp_Crafting"
+    ],
+    "starting_location": "northern_rim_dock",
+    "starting_items": [
+      "northern_hearth_stone",
+      "brass_sextant",
+      "waxed_map_folio"
+    ],
+    "time_slots": ["morning_gust", "high_drift", "autumn_drift", "star_calm"],
+    "max_rumor_hops": 2,
+    "rumor_hop_decay": 0.65,
+    "social_axes": [
+      { "id": "trust", "label": "Trust", "min": -100, "max": 100, "default": 10 },
+      { "id": "respect", "label": "Respect", "min": -100, "max": 100, "default": 10 },
+      { "id": "warmth", "label": "Warmth", "min": -100, "max": 100, "default": 15 },
+      { "id": "wayfinder_renown", "label": "Wayfinder Renown", "min": 0, "max": 100, "default": 10 },
+      { "id": "debt", "label": "Road Debt", "min": -100, "max": 100, "default": 0 }
+    ],
+    "world_vars": [
+      { "id": "conjunction_days_left", "label": "Days Until Continent Separation", "initial": 6 },
+      { "id": "sunken_causeway_raised", "label": "Wayfinder Causeway Raised", "initial": false },
+      { "id": "salt_toll_rate", "label": "Southern Salt-Toll Tariff", "initial": 25 }
+    ],
+    "locations": [
+      {
+        "id": "northern_rim_dock",
+        "name": "Northern Rim Timber-Dock",
+        "description": "Modular cedar-and-canvas town lashed to colossal stone mooring cleats as a rival cliff slowly drifts into view.",
+        "connected_to": ["southern_salt_cairn", "guild_chart_house"],
+        "lore_clues": ["salt_nomad_folk_song", "guild_official_almanac"]
+      },
+      {
+        "id": "southern_salt_cairn",
+        "name": "Southern Salt-Cairn Flats",
+        "description": "Crystalline mineral flats dotted with stacked white cairns humming softly as two tectonic plates brush close.",
+        "connected_to": ["northern_rim_dock", "guild_chart_house"],
+        "lore_clues": ["wayfinder_causeway_legend"]
+      },
+      {
+        "id": "guild_chart_house",
+        "name": "The Guild Chart-House",
+        "description": "Wind-swept pavilion hung with brass compasses, ink-stained vellum rolls, and locked drift tables.",
+        "connected_to": ["northern_rim_dock", "southern_salt_cairn"],
+        "lore_clues": ["forged_drift_ephemeris"]
+      }
+    ],
+    "factions": [
+      { "id": "rim_caravans", "name": "Northern Kite-Caravans", "ethos": "Share honest charts so no town drifts stranded." },
+      { "id": "chart_guild", "name": "Guild of Cartographers", "ethos": "Measure the Shifting Pale and guard the precision almanacs." },
+      { "id": "salt_barons", "name": "Southern Salt-Barons", "ethos": "Control the docking bridges and collect the crossing tolls." }
+    ],
+    "action_verbs": [
+      "ENTER_LOCATION",
+      "BURY_HEARTH_STONE",
+      "SURVEY_HORIZON",
+      "PUBLISH_CHART"
+    ]
+  },
+  "lore": {
+    "initially_discovered": ["era_shifting_pale"],
+    "nodes": [
+      {
+        "id": "era_shifting_pale",
+        "title": "The Living Geography of the Pale",
+        "kind": "era",
+        "summary": "Continents glide slowly across an inland mineral sea, forcing towns to dock, trade, and part with every season.",
+        "excerpt": "Never build a permanent stone wall facing a neighbor—next winter it will face open salt.",
+        "tags": ["history", "geography"]
+      },
+      {
+        "id": "truth_forged_charts",
+        "title": "The Falsified Winter Conjunction",
+        "kind": "historical_event",
+        "summary": "Guild Master Alden deliberately altered the official drift charts for Salt-Baron Korra so rival caravans miss the free crossing and must pay Korra's toll.",
+        "excerpt": "True separation occurs 9 days later than published; Salt-Baron toll share confirmed.",
+        "tags": ["truth", "conspiracy"]
+      },
+      {
+        "id": "guild_official_almanac",
+        "title": "Official Almanac of the Third Drift",
+        "kind": "belief",
+        "summary": "Published guild tables claiming the free shallow crossing closes early this autumn.",
+        "excerpt": "All caravans must route through Baron Korra's moored toll-bridges by Day 4.",
+        "tags": ["belief", "almanac"]
+      },
+      {
+        "id": "salt_nomad_folk_song",
+        "title": "Ballad of the Two Hearths",
+        "kind": "chronicle",
+        "summary": "A caravan campfire song describing how ancient Wayfinders called up the submerged stone causeway.",
+        "excerpt": "Carry a hearth-stone from Northern Rim; bury it beneath the Southern Salt-Cairn during Autumn Drift, and the old road wakes.",
+        "tags": ["clue", "song"]
+      },
+      {
+        "id": "wayfinder_causeway_legend",
+        "title": "The Sunken Wayfinder Causeway",
+        "kind": "ritual",
+        "summary": "An ancient resonant mineral-counterweight mechanism that raises a free stone bridge between drifting monoliths.",
+        "excerpt": "White salt water sheets off ancient basalt arches rising straight out of the mineral sea.",
+        "tags": ["ritual", "wayfinder"]
+      },
+      {
+        "id": "forged_drift_ephemeris",
+        "title": "Unedited Copper Ephemeris Plate",
+        "kind": "artifact",
+        "summary": "Hidden brass survey plate proving Guild Master Alden forged the winter separation dates.",
+        "excerpt": "Original ink note: 'Adjust margin -9 days per Korra's envoy.'",
+        "tags": ["evidence", "cartography"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "guild_official_almanac",
+        "to": "truth_forged_charts",
+        "kind": "believes_distortion_of",
+        "note": "Official almanac conceals the true free crossing window."
+      },
+      {
+        "from": "salt_nomad_folk_song",
+        "to": "wayfinder_causeway_legend",
+        "kind": "foreshadows",
+        "note": "Song reveals the hearth-stone + salt-cairn + autumn_drift silent ritual."
+      },
+      {
+        "from": "forged_drift_ephemeris",
+        "to": "truth_forged_charts",
+        "kind": "foreshadows",
+        "note": "Copper plate proves Alden conspired with Baron Korra."
+      }
+    ]
+  },
+  "world_state": {
+    "ripple_rules": [
+      {
+        "id": "toll_hike_ripple",
+        "description": "Salt-toll tariffs spike past 45 -> Northern Kite-Caravans blockade the docks 1 day later!",
+        "when": { "type": "int_gte", "var": "salt_toll_rate", "value": 45 },
+        "delay_days": 1,
+        "one_shot": true,
+        "mutations": [
+          { "type": "add_int", "var": "conjunction_days_left", "delta": -2 }
+        ],
+        "faction_social_effects": [
+          {
+            "faction_id": "rim_caravans",
+            "axis": "trust",
+            "delta": -20,
+            "reason": "Stranded behind ruinous crossing tolls"
+          }
+        ]
+      }
+    ]
+  },
+  "social": {
+    "npcs": [
+      {
+        "id": "guildmaster_alden",
+        "name": "Guildmaster Alden",
+        "role": "Chief Cartographer",
+        "faction_id": "chart_guild",
+        "location_id": "guild_chart_house",
+        "schedule": {
+          "morning_gust": "guild_chart_house",
+          "high_drift": "northern_rim_dock",
+          "autumn_drift": "guild_chart_house",
+          "star_calm": "southern_salt_cairn"
+        },
+        "bio": "Meticulous mapmaker whose brass instruments never lie—even when his published almanacs do.",
+        "initial_stats": { "trust": 15, "respect": 20, "warmth": 10, "wayfinder_renown": 20, "debt": 0 },
+        "belief_lore_id": "guild_official_almanac",
+        "action_reactions": []
+      },
+      {
+        "id": "caravan_leader_mira",
+        "name": "Mira of the Kite-Sails",
+        "role": "Northern Caravan Captain",
+        "faction_id": "rim_caravans",
+        "location_id": "northern_rim_dock",
+        "bio": "Wind-scarred navigator leading forty modular timber wagons across seasonal crossings.",
+        "initial_stats": { "trust": 20, "respect": 15, "warmth": 25, "wayfinder_renown": 15, "debt": 0 },
+        "action_reactions": []
+      },
+      {
+        "id": "baron_korra",
+        "name": "Salt-Baron Korra",
+        "role": "Southern Bridge Magnate",
+        "faction_id": "salt_barons",
+        "location_id": "southern_salt_cairn",
+        "bio": "Shrewd magnate profiting whenever drifting continents narrow down to a single toll bridge.",
+        "initial_stats": { "trust": 0, "respect": 15, "warmth": -5, "wayfinder_renown": 5, "debt": 10 },
+        "action_reactions": []
+      }
+    ],
+    "relations": [
+      {
+        "from_npc": "caravan_leader_mira",
+        "to_npc": "baron_korra",
+        "kind": "rival",
+        "ripple_weight": -0.6,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "guildmaster_alden",
+        "to_npc": "baron_korra",
+        "kind": "secret_ally",
+        "ripple_weight": 0.8,
+        "delay_days": 1,
+        "hidden": true
+      }
+    ]
+  },
+  "dialogues": [
+    {
+      "id": "mira_dock_chat",
+      "title": "Rigging the Kite-Wagons",
+      "npc_id": "caravan_leader_mira",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "caravan_leader_mira",
+          "text": "The drift feels slow this autumn, Wayfinder—whatever Alden's printed almanac claims. Sing any old salt songs?",
+          "options": [
+            {
+              "id": "share_survey",
+              "label": "Promise to double-check the horizon drift with your brass sextant.",
+              "next_node": null,
+              "effects": [
+                { "type": "change_npc_stat", "npc": "caravan_leader_mira", "axis": "trust", "delta": 20, "reason": "Offered an independent horizon survey", "propagate_ripples": true },
+                { "type": "discover_lore", "lore_id": "salt_nomad_folk_song" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "silent_triggers": [
+    {
+      "id": "silent_wayfinder_causeway",
+      "title": "Rising of the Sunken Causeway",
+      "lore_node_id": "wayfinder_causeway_legend",
+      "ordered": false,
+      "steps": [
+        {
+          "verb": "BURY_HEARTH_STONE",
+          "target": "southern_cairn",
+          "item": "northern_hearth_stone",
+          "location": "southern_salt_cairn",
+          "time_slot": "autumn_drift"
+        }
+      ],
+      "intentional_narration": "Remembering the salt-nomad ballad, you tuck the Northern Rim hearth-stone beneath the Southern Salt-Cairn during the Autumn Drift. Deep mineral counterweights groan—and a gleaming stone causeway rises out of the sea, shattering the toll monopoly!",
+      "accidental_narration": "As you wedge the warm northern stone under the white salt-cairn during the autumn wind, the ground hums beneath your boots—ancient basalt arches surge out of the mineral sea, linking two monoliths!",
+      "effects": [
+        { "type": "set_world_var", "var": "sunken_causeway_raised", "value": true },
+        { "type": "discover_lore", "lore_id": "wayfinder_causeway_legend" },
+        { "type": "set_quest_state", "quest": "free_crossing_of_the_pale", "state": "active" },
+        { "type": "change_npc_stat", "npc": "caravan_leader_mira", "axis": "wayfinder_renown", "delta": 40, "reason": "Raised the legendary Wayfinder Causeway", "propagate_ripples": true }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "independent_horizon_survey",
+      "title": "The Disputed Crossing Window",
+      "kind": "main_quest",
+      "npc_id": "caravan_leader_mira",
+      "location_id": "northern_rim_dock",
+      "priority": 100,
+      "repeatable": false,
+      "prompt": "Mira's kite-caravans can either trust the Guild Almanac and pay Baron Korra's steep toll, or follow your independent compass readings.",
+      "condition": { "type": "day_gte", "day": 1 },
+      "choices": [
+        {
+          "id": "publish_honest_chart",
+          "label": "Chart the true drift yourself and share copies freely on the docks",
+          "outcome_text": "Caravan captains cheer your Wayfinder skill while Guildmaster Alden quietly pales.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "caravan_leader_mira", "axis": "trust", "delta": 35, "reason": "Published an honest crossing chart", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "caravan_leader_mira", "axis": "wayfinder_renown", "delta": 35, "reason": "Proved independent sextant mastery", "propagate_ripples": true }
+          ]
+        },
+        {
+          "id": "endorse_baron_toll",
+          "label": "Sign off on Alden's Almanac and let Baron Korra raise the crossing tariff",
+          "outcome_text": "Korra's toll booths fill with silver while stranded wagons fume along the northern dock.",
+          "effects": [
+            { "type": "add_world_var_int", "var": "salt_toll_rate", "delta": 30 },
+            { "type": "change_npc_stat", "npc": "baron_korra", "axis": "respect", "delta": 35, "reason": "Backed the toll-bridge monopoly", "propagate_ripples": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mira_ephemeris_heist",
+      "title": "The Copper Plate in the Chart-House",
+      "kind": "npc_side_quest",
+      "npc_id": "caravan_leader_mira",
+      "location_id": "guild_chart_house",
+      "priority": 85,
+      "repeatable": false,
+      "prompt": "With high Trust and Wayfinder Renown, Mira hands you a rubbing of an unedited copper survey plate hidden in Alden's chart house.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "npc_stat_gte", "npc": "caravan_leader_mira", "axis": "trust", "value": 45 },
+          { "type": "npc_stat_gte", "npc": "caravan_leader_mira", "axis": "wayfinder_renown", "value": 40 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "compare_copper_plate",
+          "label": "Overlay the original copper plate against Alden's published almanac",
+          "outcome_text": "Nine full days were shaved off on purpose—signed in Baron Korra's cipher!",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "forged_drift_ephemeris" },
+            { "type": "discover_lore", "lore_id": "truth_forged_charts" }
+          ]
+        }
+      ]
+    }
+  ],
+  "plot_twists": [
+    {
+      "id": "twist_forged_almanac",
+      "title": "The Nine Stolen Days",
+      "secret_from_npc": "guildmaster_alden",
+      "secret_to_npc": "baron_korra",
+      "condition": {
+        "type": "any",
+        "conditions": [
+          { "type": "lore_discovered", "lore_id": "truth_forged_charts" },
+          { "type": "world_var_eq", "var": "sunken_causeway_raised", "value": true },
+          { "type": "world_var_gte", "var": "salt_toll_rate", "value": 45 }
+        ]
+      },
+      "reveal_narration": "Before the entire timber-dock, the unedited copper ephemeris is held up to the wind-lamps: revered Guildmaster Alden has been secretly partnering with Salt-Baron Korra, falsifying the continent charts to trap caravans behind Korra's toll gates!",
+      "effects": [
+        { "type": "set_quest_state", "quest": "new_chart_guild", "state": "active" },
+        { "type": "change_npc_stat", "npc": "guildmaster_alden", "axis": "respect", "delta": -55, "reason": "Exposed for falsifying drift charts", "propagate_ripples": false }
+      ]
+    }
+  ]
+}

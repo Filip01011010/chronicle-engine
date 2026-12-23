@@ -1,0 +1,11 @@
+/target
+**/*.rs.bk
+*.pdb
+godot/**/.godot/
+godot/**/bin/
+*.apk
+*.aab
+*.keystore
+*.jks
+chronicle_autosave.json
+.DS_Store

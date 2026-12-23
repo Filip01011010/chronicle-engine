@@ -1,0 +1,9 @@
+[package]
+name = "chronicle-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Engine-agnostic 5-layer reactive World-Graph, multi-axis NPC social engine, silent lore trigger matcher, linter, and simulator."
+
+[dependencies]
+chronicle-json = { path = "../chronicle-json" }

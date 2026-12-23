@@ -1,0 +1,13 @@
+[package]
+name = "chronicle-gdext-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Thin Godot 4.7.2 GDExtension (api-4-7) / C-ABI bridge wrapping chronicle-core for Android arm64-v8a / armeabi-v7a builds."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+chronicle-core = { path = "../chronicle-core" }
+chronicle-json = { path = "../chronicle-json" }

@@ -1,0 +1,42 @@
+; Engine configuration file — Chronicle Engine Shared 3D Android Shell
+; Target Engine: Godot 4.7.2-stable (GL Compatibility baseline for broad Android support)
+
+config_version=5
+
+[application]
+
+config/name="Chronicle Engine — 3D Android Shell"
+config/description="Modular 3D Android shell powered by the Rust Chronicle World-Graph Core (supports all 6 worlds)."
+run/main_scene="res://scenes/main_hub.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+ChronicleRuntime="*res://scripts/core/chronicle_world_runtime.gd"
+QualityScaler="*res://scripts/core/android_quality_scaler.gd"
+EthicalMonetization="*res://scripts/core/ethical_monetization.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1

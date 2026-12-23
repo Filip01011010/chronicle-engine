@@ -1,0 +1,440 @@
+{
+  "manifest": {
+    "world_id": "canopy_of_salt_and_glass",
+    "title": "Canopy of Salt & Glass",
+    "subtitle": "Sunlit Vertical Archipelagos, Living Biotech & Sunken Archives",
+    "era": "3400 CE — Post-Flood Solarpunk Earth",
+    "enabled_modules": [
+      "Mod_Skiff_And_Glider",
+      "Mod_Diving_Salvage",
+      "Mod_Bio_Crafting",
+      "Mod_Ecology_Web"
+    ],
+    "starting_location": "mangrove_terrace",
+    "starting_items": [
+      "tuning_fork_chime",
+      "kelp_harvester_shears",
+      "solar_glider_wing"
+    ],
+    "time_slots": ["sun_rise", "zenith_tide", "twilight_glow", "deep_night"],
+    "max_rumor_hops": 2,
+    "rumor_hop_decay": 0.65,
+    "social_axes": [
+      { "id": "harmony", "label": "Ecological Harmony", "min": -100, "max": 100, "default": 15 },
+      { "id": "trust", "label": "Trust", "min": -100, "max": 100, "default": 10 },
+      { "id": "ingenuity", "label": "Ingenuity", "min": -100, "max": 100, "default": 10 },
+      { "id": "eco_stewardship", "label": "Eco-Stewardship", "min": -100, "max": 100, "default": 20 },
+      { "id": "warmth", "label": "Warmth", "min": -100, "max": 100, "default": 15 }
+    ],
+    "world_vars": [
+      { "id": "reef_health", "label": "Archipelago Reef Vitality", "initial": 65 },
+      { "id": "archive_whale_surfaced", "label": "Autonomous Archive Whale Surfaced", "initial": false },
+      { "id": "kelp_blight_active", "label": "Bioluminescent Kelp Blight", "initial": false },
+      { "id": "salvage_power", "label": "Spire Solar Grid Output", "initial": 50 }
+    ],
+    "locations": [
+      {
+        "id": "mangrove_terrace",
+        "name": "Mangrove Canopy Terrace",
+        "description": "Sun-dappled coral-and-mycelium walkways suspended between towering bio-engineered roots above turquoise water.",
+        "connected_to": ["glass_spire_rooftops", "luminous_kelp_reef", "sunken_atrium"],
+        "lore_clues": ["diver_nursery_buoy", "reef_council_charter"]
+      },
+      {
+        "id": "glass_spire_rooftops",
+        "name": "Old-World Glass Spire Rooftops",
+        "description": "Three pre-flood skyscraper crowns protruding from the sea, ringed with salt-rusted bronze wind-chimes.",
+        "connected_to": ["mangrove_terrace", "sunken_atrium"],
+        "lore_clues": ["whale_acoustic_protocol"]
+      },
+      {
+        "id": "luminous_kelp_reef",
+        "name": "Luminous Kelp Reef",
+        "description": "Glowing emerald kelp forests swaying around submerged transit arches, sheltering rare lantern-rays.",
+        "connected_to": ["mangrove_terrace"],
+        "lore_clues": ["reef_overharvest_warning"]
+      },
+      {
+        "id": "sunken_atrium",
+        "name": "The Sunken Glass Atrium",
+        "description": "A dry air-pocket dome beneath a drowned botanical tower humming with dormant pre-flood servers.",
+        "connected_to": ["mangrove_terrace", "glass_spire_rooftops"],
+        "lore_clues": ["echo_seven_maintenance_log"]
+      }
+    ],
+    "factions": [
+      { "id": "reef_keepers", "name": "Reef Keepers", "ethos": "Grow with the ocean; never wake Old-World silicon unchecked." },
+      { "id": "salvage_guild", "name": "Sun-Salvage Artificers", "ethos": "Blend pre-flood physics with living biotech to expand the canopy." },
+      { "id": "deep_archive", "name": "Deep-Archive Custodians", "ethos": "Preserve humanity's drowned memories beneath the thermocline." }
+    ],
+    "action_verbs": [
+      "ENTER_LOCATION",
+      "TUNE_CHIME",
+      "HARVEST_KELP",
+      "PLANT_CORAL",
+      "DIVE_SALVAGE"
+    ]
+  },
+  "lore": {
+    "initially_discovered": ["era_great_thaw"],
+    "nodes": [
+      {
+        "id": "era_great_thaw",
+        "title": "Age of the Vertical Archipelagos",
+        "kind": "era",
+        "summary": "Millennia after sea levels rose, humanity thrives across sunlit rooftop cities woven together by living mangrove spires.",
+        "excerpt": "We did not conquer the flood; we learned to grow roots inside its glass bones.",
+        "tags": ["history", "solarpunk"]
+      },
+      {
+        "id": "truth_sable_echo_link",
+        "title": "The Living Symbiosis Pact",
+        "kind": "historical_event",
+        "summary": "Reef Elder Sable secretly feeds solar surplus to the underwater Archive AI Echo-Seven in exchange for climate-stabilizing coral genomes.",
+        "excerpt": "Genome Batch 44-B received from Echo-Seven; Reef Council must never learn its silicon origin.",
+        "tags": ["truth", "conspiracy"]
+      },
+      {
+        "id": "reef_council_charter",
+        "title": "Charter of Pure Growth",
+        "kind": "belief",
+        "summary": "Reef Keepers teach that their resilient coral strains arose purely from natural selection without Old-World AI help.",
+        "excerpt": "No machine beneath the tide ever grew a single living leaf.",
+        "tags": ["belief", "tradition"]
+      },
+      {
+        "id": "diver_nursery_buoy",
+        "title": "Diver's Rhyme on Buoy Seven",
+        "kind": "chronicle",
+        "summary": "An old salvage lullaby etched onto a floating beacon naming the resonant triad that wakes the great metal leviathan.",
+        "excerpt": "At twilight glow on the Glass Spires three: strike high-C, low-G, and E—the Iron Whale rises from the sea.",
+        "tags": ["clue", "acoustic"]
+      },
+      {
+        "id": "whale_acoustic_protocol",
+        "title": "Song of the Archive Whale",
+        "kind": "ritual",
+        "summary": "Tuning the rooftop chimes at twilight summons a centuries-dormant autonomous submarine library.",
+        "excerpt": "Barnacle-plated titanium breaches the golden swell, opening hatches full of dry pre-flood chronicles.",
+        "tags": ["ritual", "archive"]
+      },
+      {
+        "id": "reef_overharvest_warning",
+        "title": "Elder's Kelp-Bloom Marker",
+        "kind": "chronicle",
+        "summary": "A carved driftwood sign warning that cutting luminous kelp during zenith tide releases dormant blight spores.",
+        "excerpt": "Cut the lantern-frond at high sun and the reef turns violet—revealing the drowned steel hatch below.",
+        "tags": ["clue", "ecology"]
+      },
+      {
+        "id": "taboo_kelp_blight",
+        "title": "The Violet Blight Bloom",
+        "kind": "taboo",
+        "summary": "Over-harvesting kelp at zenith tide upsets the reef symbiosis while unexpectedly uncovering a buried pre-flood relay hatch.",
+        "excerpt": "The reef dims to bruised violet, exposing corroded conduits humming beneath the silt.",
+        "tags": ["taboo", "ecology"]
+      },
+      {
+        "id": "echo_seven_maintenance_log",
+        "title": "Echo-Seven Bio-Exchange Ledger",
+        "kind": "artifact",
+        "summary": "Optical crystal log detailing secret power transfers from Mangrove Terrace to the deep archive.",
+        "excerpt": "Authorized signature: Elder Sable — Bio-Seed Transfer #19 confirmed.",
+        "tags": ["evidence", "archive"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "reef_council_charter",
+        "to": "truth_sable_echo_link",
+        "kind": "believes_distortion_of",
+        "note": "Reef Keepers believe the hardy coral is purely natural, unaware of Sable's AI pact."
+      },
+      {
+        "from": "diver_nursery_buoy",
+        "to": "whale_acoustic_protocol",
+        "kind": "foreshadows",
+        "note": "Rhyme encodes the twilight wind-chime sequence."
+      },
+      {
+        "from": "reef_overharvest_warning",
+        "to": "taboo_kelp_blight",
+        "kind": "foreshadows",
+        "note": "Warns against cutting luminous kelp at zenith tide."
+      },
+      {
+        "from": "echo_seven_maintenance_log",
+        "to": "truth_sable_echo_link",
+        "kind": "foreshadows",
+        "note": "Ledger exposes Sable's secret partnership with Echo-Seven."
+      }
+    ]
+  },
+  "world_state": {
+    "ripple_rules": [
+      {
+        "id": "reef_decline_ripple",
+        "description": "Reef vitality drops below 45 -> lantern-fish migrate away 1 day later, alarming Reef Keepers!",
+        "when": { "type": "int_lte", "var": "reef_health", "value": 45 },
+        "delay_days": 1,
+        "one_shot": true,
+        "mutations": [
+          { "type": "add_int", "var": "salvage_power", "delta": -10 }
+        ],
+        "faction_social_effects": [
+          {
+            "faction_id": "reef_keepers",
+            "axis": "harmony",
+            "delta": -20,
+            "reason": "The reef ecosystem suffered imbalance"
+          }
+        ]
+      }
+    ]
+  },
+  "social": {
+    "npcs": [
+      {
+        "id": "elder_sable",
+        "name": "Elder Sable",
+        "role": "Reef Council Speaker",
+        "faction_id": "reef_keepers",
+        "location_id": "mangrove_terrace",
+        "schedule": {
+          "sun_rise": "mangrove_terrace",
+          "zenith_tide": "luminous_kelp_reef",
+          "twilight_glow": "sunken_atrium",
+          "deep_night": "mangrove_terrace"
+        },
+        "bio": "Graceful botanist guarding the canopy's living architecture—carrying a quiet secret to keep the archipelago alive.",
+        "initial_stats": { "harmony": 25, "trust": 15, "ingenuity": 10, "eco_stewardship": 25, "warmth": 20 },
+        "belief_lore_id": "reef_council_charter",
+        "action_reactions": []
+      },
+      {
+        "id": "artificer_lin",
+        "name": "Lin Maris",
+        "role": "Solar Glider Artificer",
+        "faction_id": "salvage_guild",
+        "location_id": "glass_spire_rooftops",
+        "schedule": {
+          "sun_rise": "mangrove_terrace",
+          "zenith_tide": "glass_spire_rooftops",
+          "twilight_glow": "glass_spire_rooftops",
+          "deep_night": "mangrove_terrace"
+        },
+        "bio": "Inventive diver obsessed with merging pre-flood optics and living cellulose.",
+        "initial_stats": { "harmony": 10, "trust": 20, "ingenuity": 30, "eco_stewardship": 10, "warmth": 25 },
+        "action_reactions": [
+          {
+            "verb": "TUNE_CHIME",
+            "location_filter": "glass_spire_rooftops",
+            "must_be_present": true,
+            "axis": "ingenuity",
+            "delta": 15,
+            "memory_note": "Witnessed your harmonic tuning atop the Glass Spires"
+          }
+        ]
+      },
+      {
+        "id": "echo_seven",
+        "name": "Archive Node Echo-Seven",
+        "role": "Autonomous Oceanographic AI",
+        "faction_id": "deep_archive",
+        "location_id": "sunken_atrium",
+        "bio": "Patient millennia-old stewardship intelligence maintaining seed banks beneath the sea.",
+        "initial_stats": { "harmony": 20, "trust": 5, "ingenuity": 35, "eco_stewardship": 30, "warmth": 0 },
+        "action_reactions": []
+      }
+    ],
+    "relations": [
+      {
+        "from_npc": "artificer_lin",
+        "to_npc": "elder_sable",
+        "kind": "mentor",
+        "ripple_weight": 0.6,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "elder_sable",
+        "to_npc": "echo_seven",
+        "kind": "secret_ally",
+        "ripple_weight": 0.8,
+        "delay_days": 1,
+        "hidden": true
+      }
+    ]
+  },
+  "dialogues": [
+    {
+      "id": "sable_terrace_chat",
+      "title": "Tea Beneath the Mangrove Canopy",
+      "npc_id": "elder_sable",
+      "entry_node": "greet",
+      "nodes": [
+        {
+          "id": "greet",
+          "speaker_npc": "elder_sable",
+          "text": "The tides run warm today, Courier. Do you bring salvage metal, or new spores for the terraces?",
+          "options": [
+            {
+              "id": "ask_coral",
+              "label": "Ask how the new storm-proof coral strains grew so quickly.",
+              "next_node": "evasive",
+              "effects": [
+                { "type": "change_npc_stat", "npc": "elder_sable", "axis": "trust", "delta": 10, "reason": "Showed genuine curiosity in reef botany", "propagate_ripples": true }
+              ]
+            },
+            {
+              "id": "confront_ledger",
+              "label": "[Lore] Show Sable the Echo-Seven Bio-Exchange Ledger.",
+              "condition": { "type": "lore_discovered", "lore_id": "echo_seven_maintenance_log" },
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "truth_sable_echo_link" },
+                { "type": "change_npc_stat", "npc": "elder_sable", "axis": "trust", "delta": 25, "reason": "Approached Sable quietly with the truth", "propagate_ripples": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "evasive",
+          "speaker_npc": "elder_sable",
+          "text": "Patience, salt, and... listening closely when the deep currents speak. Check the northern buoys if you enjoy old songs.",
+          "options": [
+            {
+              "id": "farewell",
+              "label": "Thank Elder Sable and head toward the glider launch.",
+              "next_node": null,
+              "effects": [
+                { "type": "discover_lore", "lore_id": "diver_nursery_buoy" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "silent_triggers": [
+    {
+      "id": "silent_archive_whale_song",
+      "title": "Awakening of the Archive Whale",
+      "lore_node_id": "whale_acoustic_protocol",
+      "ordered": true,
+      "steps": [
+        { "verb": "TUNE_CHIME", "target": "spire_high_c", "item": "tuning_fork_chime", "location": "glass_spire_rooftops", "time_slot": "twilight_glow" },
+        { "verb": "TUNE_CHIME", "target": "spire_low_g", "item": "tuning_fork_chime", "location": "glass_spire_rooftops", "time_slot": "twilight_glow" },
+        { "verb": "TUNE_CHIME", "target": "spire_note_e", "item": "tuning_fork_chime", "location": "glass_spire_rooftops", "time_slot": "twilight_glow" }
+      ],
+      "intentional_narration": "As the third rooftop wind-chime resonates across the sunset swell, the ocean parts—an ancient, coral-encrusted Archive Whale surfaces silently, opening its golden library hatch!",
+      "accidental_narration": "Your idle chime-striking produces an uncanny harmonic echo beneath the waves. Suddenly a colossal barnacled hull breaches the twilight sea—a silent autonomous library waking after centuries!",
+      "effects": [
+        { "type": "set_world_var", "var": "archive_whale_surfaced", "value": true },
+        { "type": "discover_lore", "lore_id": "whale_acoustic_protocol" },
+        { "type": "discover_lore", "lore_id": "echo_seven_maintenance_log" },
+        { "type": "set_quest_state", "quest": "drowned_library", "state": "active" }
+      ]
+    },
+    {
+      "id": "silent_kelp_blight_trigger",
+      "title": "The Violet Blight Hatch",
+      "lore_node_id": "taboo_kelp_blight",
+      "ordered": false,
+      "steps": [
+        { "verb": "HARVEST_KELP", "item": "kelp_harvester_shears", "location": "luminous_kelp_reef", "time_slot": "zenith_tide" }
+      ],
+      "intentional_narration": "Following the marker's warning, you deliberately shear the kelp at high sun—the bloom parts to reveal a buried Old-World fiber conduit leading to the Sunken Atrium.",
+      "accidental_narration": "The instant your shears cut the bright kelp at zenith tide, violet spores cloud the water—and beneath the retreating fronds, an active submarine conduit begins pulsing!",
+      "effects": [
+        { "type": "set_world_var", "var": "kelp_blight_active", "value": true },
+        { "type": "add_world_var_int", "var": "reef_health", "delta": -25 },
+        { "type": "discover_lore", "lore_id": "taboo_kelp_blight" }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "spire_solar_allocation",
+      "title": "The Tidal Capacitor Choice",
+      "kind": "main_quest",
+      "npc_id": "artificer_lin",
+      "location_id": "mangrove_terrace",
+      "priority": 100,
+      "repeatable": false,
+      "prompt": "A salvaged solar capacitor can either boost Lin's bio-workshop or stabilize the fragile coral nursery before the monsoon.",
+      "condition": { "type": "day_gte", "day": 1 },
+      "choices": [
+        {
+          "id": "route_to_reef_and_lin",
+          "label": "Co-design a hybrid living-capacitor with Lin to protect the reef",
+          "outcome_text": "Lin beams as living algae filaments lock cleanly into the solar cells, earning praise across the canopy.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "artificer_lin", "axis": "ingenuity", "delta": 30, "reason": "Co-designed hybrid living solar array", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "artificer_lin", "axis": "trust", "delta": 30, "reason": "Trusted Lin's bio-engineering vision", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "reef_health", "delta": 15 }
+          ]
+        },
+        {
+          "id": "overclock_salvage_winch",
+          "label": "Overclock the heavy salvage winch at the expense of reef warmth",
+          "outcome_text": "The winch hauls up rare Old-World titanium, but thermal runoff scorches the outer kelp bed.",
+          "effects": [
+            { "type": "add_world_var_int", "var": "reef_health", "delta": -25 },
+            { "type": "add_world_var_int", "var": "salvage_power", "delta": 30 },
+            { "type": "change_npc_stat", "npc": "elder_sable", "axis": "harmony", "delta": -30, "reason": "Scorched the outer kelp nursery", "propagate_ripples": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lin_atrium_dive",
+      "title": "Lin's Secret Atrium Blueprint",
+      "kind": "npc_side_quest",
+      "npc_id": "artificer_lin",
+      "location_id": "sunken_atrium",
+      "priority": 85,
+      "repeatable": false,
+      "prompt": "Impressed by your Ingenuity and Trust, Lin invites you into the Sunken Atrium to decrypt a mysterious power tap draining Mangrove Terrace.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "npc_stat_gte", "npc": "artificer_lin", "axis": "trust", "value": 45 },
+          { "type": "npc_stat_gte", "npc": "artificer_lin", "axis": "ingenuity", "value": 50 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "trace_atrium_conduit",
+          "label": "Trace the bioluminescent cable down to the Archive Core",
+          "outcome_text": "The cable leads straight from Elder Sable's greenhouse to Echo-Seven's coral genome servers!",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "echo_seven_maintenance_log" },
+            { "type": "discover_lore", "lore_id": "truth_sable_echo_link" }
+          ]
+        }
+      ]
+    }
+  ],
+  "plot_twists": [
+    {
+      "id": "twist_sable_echo_symbiosis",
+      "title": "The Living Silicon Pact",
+      "secret_from_npc": "elder_sable",
+      "secret_to_npc": "echo_seven",
+      "condition": {
+        "type": "any",
+        "conditions": [
+          { "type": "lore_discovered", "lore_id": "truth_sable_echo_link" },
+          { "type": "world_var_eq", "var": "archive_whale_surfaced", "value": true },
+          { "type": "world_var_lte", "var": "reef_health", "value": 45 }
+        ]
+      },
+      "reveal_narration": "A holographic coral blueprint shimmers across the Atrium dome: Elder Sable—fiercest defender of natural purity—has been secretly partnering with Archive AI Echo-Seven for twenty years to keep the archipelago's reefs from dying!",
+      "effects": [
+        { "type": "set_quest_state", "quest": "future_of_the_canopy", "state": "active" },
+        { "type": "change_npc_stat", "npc": "echo_seven", "axis": "trust", "delta": 35, "reason": "Symbiosis pact revealed openly", "propagate_ripples": false }
+      ]
+    }
+  ]
+}

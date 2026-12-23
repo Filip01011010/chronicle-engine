@@ -1,0 +1,477 @@
+{
+  "manifest": {
+    "world_id": "sea_of_ash_and_bronze",
+    "title": "The Sea of Ash & Bronze",
+    "subtitle": "Diplomacy, Oaths & Forgotten Rituals in the Late Bronze Age Collapse",
+    "era": "1180 BCE — Eastern Mediterranean Archipelago",
+    "enabled_modules": [
+      "Mod_Sailing_Coastal",
+      "Mod_Tablet_Translation",
+      "Mod_Trade_Caravan",
+      "Mod_Tactical_Duel"
+    ],
+    "starting_location": "harbor_of_kalyra",
+    "starting_items": [
+      "red_wine",
+      "meteoric_iron",
+      "scribe_stylus",
+      "bloodstained_bronze"
+    ],
+    "time_slots": ["dawn", "high_sun", "dusk", "crescent_moon"],
+    "social_axes": [
+      { "id": "honor", "label": "Honor", "min": -100, "max": 100, "default": 10 },
+      { "id": "trust", "label": "Trust", "min": -100, "max": 100, "default": 0 },
+      { "id": "xenia", "label": "Xenia (Hospitality)", "min": -100, "max": 100, "default": 15 },
+      { "id": "fear", "label": "Fear / Dread", "min": 0, "max": 100, "default": 5 },
+      { "id": "oath_debt", "label": "Oath-Debt", "min": -100, "max": 100, "default": 0 }
+    ],
+    "world_vars": [
+      { "id": "grain_supply", "label": "Kalyra Grain Reserve", "initial": 55 },
+      { "id": "tin_shortage", "label": "Bronze Tin Shortage Severity", "initial": 2 },
+      { "id": "citadel_path_open", "label": "Highland Citadel Path Open", "initial": false },
+      { "id": "harbor_unrest", "label": "Harbor Unrest Level", "initial": 1 },
+      { "id": "shrine_cursed", "label": "Tide Shrine Desecrated", "initial": false }
+    ],
+    "locations": [
+      {
+        "id": "harbor_of_kalyra",
+        "name": "Harbor of Kalyra",
+        "description": "Sun-bleached stone quays crowded with cedar merchant hulls, refugee skiffs, and palace tax scribes.",
+        "connected_to": ["bronze_foundry", "shrine_of_tides", "twin_pillars_stele"],
+        "lore_clues": ["cracked_hittite_tablet", "palace_official_chronicle"]
+      },
+      {
+        "id": "bronze_foundry",
+        "name": "The Lower Bronze Foundry",
+        "description": "Roaring charcoal kilns where smiths ration scarce eastern tin and whisper about black sky-iron.",
+        "connected_to": ["harbor_of_kalyra", "twin_pillars_stele"],
+        "lore_clues": ["smith_alloy_ledger"]
+      },
+      {
+        "id": "shrine_of_tides",
+        "name": "Shrine of the Salt Tides",
+        "description": "A limestone sanctuary carved above crashing turquoise surf; salt basins guard the threshold.",
+        "connected_to": ["harbor_of_kalyra"],
+        "lore_clues": ["tide_taboo_inscription"]
+      },
+      {
+        "id": "twin_pillars_stele",
+        "name": "Ruined Twin Pillars Stele",
+        "description": "Weathered Hittite boundary monoliths overlooking the mountain pass, half-buried in thyme and ash.",
+        "connected_to": ["harbor_of_kalyra", "bronze_foundry"],
+        "lore_clues": ["highland_oath_carving"]
+      }
+    ],
+    "factions": [
+      { "id": "palace_court", "name": "Palace of Kalyra", "ethos": "Preserve tax hierarchy and bronze monopoly at any cost." },
+      { "id": "smith_guild", "name": "Foundry Guild", "ethos": "Mastery of flame, tin trade, and quiet survival." },
+      { "id": "coastal_refugees", "name": "Oar-Kin Refugees", "ethos": "Mutual survival among cities burned by the Sea-Fleet." },
+      { "id": "highland_clans", "name": "Highland Storm-Clans", "ethos": "Ancient treaties sealed in iron and wine outlive kings." },
+      { "id": "tide_priests", "name": "Keepers of the Salt Tides", "ethos": "Clean hands, unstained bronze, and reverence for the sea." }
+    ],
+    "action_verbs": [
+      "ENTER_LOCATION",
+      "POUR_LIBATION",
+      "BURY_OFFERING",
+      "TRADE_CARGO",
+      "FORGE_TEST",
+      "INSPECT_TABLET"
+    ]
+  },
+  "lore": {
+    "initially_discovered": ["era_bronze_collapse"],
+    "nodes": [
+      {
+        "id": "era_bronze_collapse",
+        "title": "The Turning of the Bronze Age",
+        "kind": "era",
+        "summary": "Great palace networks across the Aegean and Levant are fracturing under drought, severed tin routes, and raiders.",
+        "excerpt": "When the tin ships stop coming from the East, empires do not fall in a day—they starve by seasons.",
+        "tags": ["history", "economy"]
+      },
+      {
+        "id": "truth_sea_fleet_pact",
+        "title": "The Secret Harbour Tribute",
+        "kind": "historical_event",
+        "summary": "Harbor Archon Nikias secretly pays off Sea-Fleet captains with refugee grain to spare his own private warehouses.",
+        "excerpt": "Sealed manifest in foreign ink: three hundred measures of barley delivered beyond the reef.",
+        "tags": ["conspiracy", "truth"]
+      },
+      {
+        "id": "palace_official_chronicle",
+        "title": "Archon's Proclamation of the Sea-Curse",
+        "kind": "belief",
+        "summary": "Official palace tablets blame coastal refugees for angering the sea gods and attracting raiders.",
+        "excerpt": "Let all citizens know: the famine comes not from the palace granaries, but from oath-breaking strangers.",
+        "tags": ["propaganda", "belief"]
+      },
+      {
+        "id": "cracked_hittite_tablet",
+        "title": "Cracked Hittite Treaty Tablet",
+        "kind": "chronicle",
+        "summary": "A diplomat's cuneiform fragment describing how the Highland Clans recognize a sworn envoy without words.",
+        "excerpt": "...at the Twin Pillars under a crescent moon, pour red wine upon the threshold, then bury unsmelted meteoric iron in the ash...",
+        "tags": ["treaty", "clue"]
+      },
+      {
+        "id": "highland_oath_carving",
+        "title": "Twin Pillars Boundary Oath",
+        "kind": "ritual",
+        "summary": "An ancient silent diplomatic protocol binding the Highland Clans to open their mountain citadel to any envoy who performs it.",
+        "excerpt": "Wine for the living guest, sky-iron for the unbroken word.",
+        "tags": ["ritual", "highlands"]
+      },
+      {
+        "id": "tide_taboo_inscription",
+        "title": "Edict of the Unwashed Blade",
+        "kind": "chronicle",
+        "summary": "Carved warning near the Salt Shrine forbidding bloodstained bronze across its threshold.",
+        "excerpt": "No blade that still carries battle-rust may cross the salt threshold, lest the Tide-Keepers close the harbor sanctuary.",
+        "tags": ["taboo", "clue"]
+      },
+      {
+        "id": "taboo_unwashed_bronze",
+        "title": "Taboo of the Bloodstained Bronze",
+        "kind": "taboo",
+        "summary": "Carrying unwashed bloodstained bronze into the Shrine of the Salt Tides triggers an immediate priestly ban.",
+        "excerpt": "The salt remembers blood longer than kings remember mercy.",
+        "tags": ["taboo"]
+      },
+      {
+        "id": "smith_alloy_ledger",
+        "title": "Foundry Tin & Iron Ledger",
+        "kind": "artifact",
+        "summary": "Master Smith Thalassa's private records proving Archon Nikias diverted the last tin convoy.",
+        "excerpt": "Twelve ingots signed to the Archon's barge—yet none reached the city kilns.",
+        "tags": ["evidence", "economy"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "palace_official_chronicle",
+        "to": "truth_sea_fleet_pact",
+        "kind": "believes_distortion_of",
+        "note": "Palace blames refugees to cover up Nikias's secret tribute."
+      },
+      {
+        "from": "cracked_hittite_tablet",
+        "to": "highland_oath_carving",
+        "kind": "foreshadows",
+        "note": "Hints at the silent ritual of wine and sky-iron under a crescent moon."
+      },
+      {
+        "from": "tide_taboo_inscription",
+        "to": "taboo_unwashed_bronze",
+        "kind": "foreshadows",
+        "note": "Warns against carrying bloodstained bronze into the Tide Shrine."
+      },
+      {
+        "from": "smith_alloy_ledger",
+        "to": "truth_sea_fleet_pact",
+        "kind": "foreshadows",
+        "note": "Missing tin ingots point to the secret pact."
+      }
+    ]
+  },
+  "world_state": {
+    "ripple_rules": [
+      {
+        "id": "famine_sparks_unrest",
+        "description": "Kalyra's grain reserve drops critically low -> dockworkers riot 1 day later!",
+        "when": { "type": "int_lte", "var": "grain_supply", "value": 35 },
+        "delay_days": 1,
+        "one_shot": true,
+        "mutations": [
+          { "type": "add_int", "var": "harbor_unrest", "delta": 3 }
+        ],
+        "faction_social_effects": [
+          {
+            "faction_id": "coastal_refugees",
+            "axis": "trust",
+            "delta": -15,
+            "reason": "Harbor grain ran dry under your watch"
+          }
+        ]
+      }
+    ]
+  },
+  "social": {
+    "npcs": [
+      {
+        "id": "archon_nikias",
+        "name": "Archon Nikias",
+        "role": "Harbor Governor",
+        "faction_id": "palace_court",
+        "location_id": "harbor_of_kalyra",
+        "bio": "Eloquent palace administrator who speaks of civic order while quietly hedging bets with the Sea-Fleet.",
+        "initial_stats": { "honor": 10, "trust": 15, "xenia": 20, "fear": 5, "oath_debt": 0 },
+        "belief_lore_id": "palace_official_chronicle",
+        "action_reactions": []
+      },
+      {
+        "id": "smith_thalassa",
+        "name": "Thalassa of the Kilns",
+        "role": "Master Bronze-Smith",
+        "faction_id": "smith_guild",
+        "location_id": "bronze_foundry",
+        "bio": "Sharp-eyed craftswoman experimenting with iron smelting as eastern tin routes collapse.",
+        "initial_stats": { "honor": 20, "trust": 20, "xenia": 15, "fear": 5, "oath_debt": 0 },
+        "action_reactions": [
+          {
+            "verb": "FORGE_TEST",
+            "item_filter": "meteoric_iron",
+            "location_filter": "bronze_foundry",
+            "must_be_present": true,
+            "axis": "trust",
+            "delta": 20,
+            "memory_note": "Shared rare meteoric iron knowledge at her forge"
+          }
+        ]
+      },
+      {
+        "id": "captain_kaelen",
+        "name": "Captain Kaelen",
+        "role": "Refugee Flotilla Leader",
+        "faction_id": "coastal_refugees",
+        "location_id": "harbor_of_kalyra",
+        "bio": "Weathered navigator who led twelve fishing boats away from a burning Mycenaean port.",
+        "initial_stats": { "honor": 15, "trust": 10, "xenia": 25, "fear": 10, "oath_debt": 0 },
+        "action_reactions": []
+      },
+      {
+        "id": "raider_varkas",
+        "name": "Varkas the Reef-Broker",
+        "role": "Sea-Fleet Contact",
+        "faction_id": "palace_court",
+        "location_id": "shrine_of_tides",
+        "bio": "Poses as an amber merchant while collecting secret nocturnal tributes for offshore raiders.",
+        "initial_stats": { "honor": -10, "trust": 0, "xenia": 0, "fear": 20, "oath_debt": 0 },
+        "action_reactions": []
+      },
+      {
+        "id": "highland_scout_tara",
+        "name": "Tara of the Crags",
+        "role": "Highland Clan Watcher",
+        "faction_id": "highland_clans",
+        "location_id": "twin_pillars_stele",
+        "bio": "Silent observer sworn to ancient Hittite border treaties rather than coastal kings.",
+        "initial_stats": { "honor": 25, "trust": 5, "xenia": 10, "fear": 0, "oath_debt": 0 },
+        "action_reactions": []
+      }
+    ],
+    "relations": [
+      {
+        "from_npc": "captain_kaelen",
+        "to_npc": "archon_nikias",
+        "kind": "rival",
+        "ripple_weight": -0.6,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "captain_kaelen",
+        "to_npc": "smith_thalassa",
+        "kind": "faction_peer",
+        "ripple_weight": 0.5,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "archon_nikias",
+        "to_npc": "raider_varkas",
+        "kind": "secret_ally",
+        "ripple_weight": 0.8,
+        "delay_days": 1,
+        "hidden": true
+      }
+    ]
+  },
+  "silent_triggers": [
+    {
+      "id": "silent_twin_pillars_oath",
+      "title": "The Silent Oath of the Twin Pillars",
+      "lore_node_id": "highland_oath_carving",
+      "ordered": true,
+      "steps": [
+        {
+          "verb": "POUR_LIBATION",
+          "item": "red_wine",
+          "location": "twin_pillars_stele",
+          "time_slot": "crescent_moon"
+        },
+        {
+          "verb": "BURY_OFFERING",
+          "item": "meteoric_iron",
+          "location": "twin_pillars_stele",
+          "time_slot": "crescent_moon"
+        }
+      ],
+      "intentional_narration": "Just as the cracked Hittite tablet promised, three highland horn-notes echo from the ridge. Stones shift—a hidden lantern marks the open path to the Mountain Citadel!",
+      "accidental_narration": "As you spill wine and press dark iron into the ash beneath the crescent moon, three eerie horn-notes answer from the dark cliffs above. Someone has been watching—and just left a carved iron token on the trail.",
+      "effects": [
+        { "type": "set_world_var", "var": "citadel_path_open", "value": true },
+        { "type": "discover_lore", "lore_id": "highland_oath_carving" },
+        { "type": "set_quest_state", "quest": "citadel_of_iron", "state": "active" },
+        {
+          "type": "change_npc_stat",
+          "npc": "highland_scout_tara",
+          "axis": "honor",
+          "delta": 40,
+          "reason": "Performed the ancient silent boundary oath without asking",
+          "propagate_ripples": true
+        },
+        {
+          "type": "change_npc_stat",
+          "npc": "highland_scout_tara",
+          "axis": "trust",
+          "delta": 45,
+          "reason": "Recognized as a sworn envoy of the Twin Pillars",
+          "propagate_ripples": true
+        }
+      ]
+    },
+    {
+      "id": "silent_shrine_taboo",
+      "title": "Wrath of the Salt Threshold",
+      "lore_node_id": "taboo_unwashed_bronze",
+      "ordered": false,
+      "steps": [
+        {
+          "verb": "ENTER_LOCATION",
+          "location": "shrine_of_tides"
+        }
+      ],
+      "extra_condition": { "type": "has_item", "item": "bloodstained_bronze" },
+      "intentional_narration": "Knowing the edict, you deliberately carry the bloodstained blade over the salt threshold. The Tide-Keepers extinguish their braziers in chilling silence.",
+      "accidental_narration": "The instant your boot crosses the limestone threshold, the salt basin hisses crimson against the blade at your belt. The Tide-Keepers turn their backs without a single word—you have broken an unspoken law.",
+      "effects": [
+        { "type": "set_world_var", "var": "shrine_cursed", "value": true },
+        { "type": "discover_lore", "lore_id": "taboo_unwashed_bronze" },
+        { "type": "set_quest_state", "quest": "atonement_of_salt", "state": "active" },
+        {
+          "type": "change_npc_stat",
+          "npc": "archon_nikias",
+          "axis": "fear",
+          "delta": 25,
+          "reason": "Defied the ancient Tide Shrine taboo",
+          "propagate_ripples": true
+        }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "harbor_grain_dispute",
+      "title": "The Impounded Refugee Barge",
+      "kind": "main_quest",
+      "npc_id": "captain_kaelen",
+      "location_id": "harbor_of_kalyra",
+      "priority": 100,
+      "repeatable": false,
+      "prompt": "Palace guards are seizing Captain Kaelen's last barley barge under Archon Nikias's emergency decree.",
+      "condition": { "type": "day_gte", "day": 1 },
+      "choices": [
+        {
+          "id": "defend_refugees",
+          "label": "Invoke Xenia law and force the guards to release the refugee grain",
+          "outcome_text": "Kaelen's crew cheers as the ropes are cut free—word spreads fast through the foundry and palace.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "captain_kaelen", "axis": "trust", "delta": 40, "reason": "Defended refugee barge", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "captain_kaelen", "axis": "xenia", "delta": 35, "reason": "Upheld ancient hospitality", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "grain_supply", "delta": -10 }
+          ]
+        },
+        {
+          "id": "seize_for_palace",
+          "label": "Help Archon Nikias confiscate the grain for the palace vaults",
+          "outcome_text": "Nikias nods approvingly as the grain vanishes into sealed palace storehouses, leaving the harbor bitter and hungry.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "archon_nikias", "axis": "trust", "delta": 35, "reason": "Backed palace grain seizure", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "captain_kaelen", "axis": "trust", "delta": -40, "reason": "Seized refugee food", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "grain_supply", "delta": -25 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thalassa_secret_forge",
+      "title": "Thalassa's Forbidden Ledger",
+      "kind": "npc_side_quest",
+      "npc_id": "smith_thalassa",
+      "location_id": "bronze_foundry",
+      "priority": 80,
+      "repeatable": false,
+      "prompt": "Because Thalassa trusts your character and does not fear you, she unlocks a hidden kiln vault holding proof of missing tin convoys.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "npc_stat_gte", "npc": "smith_thalassa", "axis": "trust", "value": 35 },
+          { "type": "npc_stat_lte", "npc": "smith_thalassa", "axis": "fear", "value": 20 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "expose_ledger",
+          "label": "Audit the Foundry Ledger together and trace the missing barges",
+          "outcome_text": "The wax seals match a nocturnal anchorage past the reef—Archon Nikias has been feeding the raiders!",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "smith_alloy_ledger" },
+            { "type": "discover_lore", "lore_id": "truth_sea_fleet_pact" },
+            { "type": "change_npc_stat", "npc": "smith_thalassa", "axis": "honor", "delta": 30, "reason": "Uncovered the missing tin ledger", "propagate_ripples": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "citadel_envoy_audience",
+      "title": "Audience of the Iron Citadel",
+      "kind": "silent_quest_followup",
+      "npc_id": "highland_scout_tara",
+      "location_id": "twin_pillars_stele",
+      "priority": 90,
+      "repeatable": false,
+      "prompt": "Having proven yourself by silent ritual rather than empty words, Tara offers a Highland alliance against the collapsing coastal order.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "world_var_eq", "var": "citadel_path_open", "value": true },
+          { "type": "npc_stat_gte", "npc": "highland_scout_tara", "axis": "honor", "value": 50 },
+          { "type": "npc_stat_gte", "npc": "highland_scout_tara", "axis": "trust", "value": 40 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "forge_highland_pact",
+          "label": "Swear mutual passage between Kalyra's refugees and the Highland Clans",
+          "outcome_text": "Highland iron and mountain grain flow down to the harbor, reshaping the survival of the entire archipelago.",
+          "effects": [
+            { "type": "set_quest_state", "quest": "citadel_of_iron", "state": "completed" },
+            { "type": "add_world_var_int", "var": "grain_supply", "delta": 40 },
+            { "type": "change_npc_stat", "npc": "captain_kaelen", "axis": "oath_debt", "delta": 50, "reason": "Secured Highland refuge", "propagate_ripples": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "plot_twists": [
+    {
+      "id": "twist_nikias_betrayal",
+      "title": "The Archon's Nocturnal Tribute",
+      "secret_from_npc": "archon_nikias",
+      "secret_to_npc": "raider_varkas",
+      "condition": {
+        "type": "any",
+        "conditions": [
+          { "type": "lore_discovered", "lore_id": "truth_sea_fleet_pact" },
+          { "type": "world_var_gte", "var": "harbor_unrest", "value": 4 }
+        ]
+      },
+      "reveal_narration": "At midnight, signal fires flare from the Archon's own tower! Nikias was never defending Kalyra—he has been secretly allied with Sea-Fleet broker Varkas, buying safety for his vaults with the city's famine.",
+      "effects": [
+        { "type": "set_quest_state", "quest": "reckoning_at_kalyra", "state": "active" },
+        { "type": "change_npc_stat", "npc": "archon_nikias", "axis": "honor", "delta": -60, "reason": "Exposed as secret ally of the Sea-Fleet", "propagate_ripples": false },
+        { "type": "change_npc_stat", "npc": "captain_kaelen", "axis": "trust", "delta": 25, "reason": "Truth of the palace betrayal exposed", "propagate_ripples": false }
+      ]
+    }
+  ]
+}

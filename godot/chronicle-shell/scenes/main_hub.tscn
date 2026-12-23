@@ -1,0 +1,145 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_hub.gd" id="1_hub"]
+[ext_resource type="Script" path="res://scripts/player/hybrid_touch_controller.gd" id="2_player"]
+[ext_resource type="Shader" path="res://shaders/stylized_world.gdshader" id="3_world_shader"]
+[ext_resource type="Shader" path="res://shaders/stylized_water.gdshader" id="4_water_shader"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.55, 0.78, 0.95, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.8, 0.88, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+shader = ExtResource("3_world_shader")
+shader_parameter/albedo_color = Color(0.84, 0.72, 0.54, 1)
+shader_parameter/rim_color = Color(0.98, 0.9, 0.72, 1)
+shader_parameter/rim_strength = 0.35
+shader_parameter/roughness_val = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_island"]
+top_radius = 12.0
+bottom_radius = 14.0
+height = 2.0
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_island"]
+height = 2.0
+radius = 12.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("4_water_shader")
+shader_parameter/shallow_color = Color(0.14, 0.62, 0.74, 0.92)
+shader_parameter/deep_color = Color(0.05, 0.24, 0.45, 0.98)
+shader_parameter/wave_speed = 0.7
+shader_parameter/wave_height = 0.08
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+size = Vector2(90, 90)
+subdivide_width = 16
+subdivide_depth = 16
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.4
+height = 1.6
+
+[node name="MainHub" type="Node3D"]
+script = ExtResource("1_hub")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 12, 0)
+shadow_enabled = true
+
+[node name="GroundIsland" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("ShaderMaterial_ground")
+mesh = SubResource("CylinderMesh_island")
+
+[node name="GroundBody" type="StaticBody3D" parent="Environment/GroundIsland"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/GroundIsland/GroundBody"]
+shape = SubResource("CylinderShape3D_island")
+
+[node name="WaterPlane" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+material_override = SubResource("ShaderMaterial_water")
+mesh = SubResource("PlaneMesh_water")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 5.5, 7.5)
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 52.0
+theme_override_constants/separation = 16
+
+[node name="WorldSelector" type="OptionButton" parent="HUD/TopBar"]
+custom_minimum_size = Vector2(220, 36)
+
+[node name="TitleLabel" type="Label" parent="HUD/TopBar"]
+size_flags_horizontal = 3
+text = "Chronicle Engine"
+
+[node name="StatusLabel" type="Label" parent="HUD/TopBar"]
+text = "Day 1"
+
+[node name="LogPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -430.0
+offset_top = 64.0
+offset_right = -16.0
+offset_bottom = 320.0
+
+[node name="LogText" type="RichTextLabel" parent="HUD/LogPanel"]
+bbcode_enabled = true
+scroll_following = true
+
+[node name="BottomBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -60.0
+offset_right = -16.0
+offset_bottom = -16.0
+theme_override_constants/separation = 12
+
+[node name="NextSlotButton" type="Button" parent="HUD/BottomBar"]
+text = "Advance Time Slot"
+
+[node name="TestActionButton" type="Button" parent="HUD/BottomBar"]
+text = "Emit World Action"
+
+[node name="PatronButton" type="Button" parent="HUD/BottomBar"]
+text = "Remove Ads Forever ($1.99)"

@@ -1,0 +1,439 @@
+{
+  "manifest": {
+    "world_id": "station_meridian",
+    "title": "Station Meridian",
+    "subtitle": "Analog Frequencies, Snowbound Secrets & Information Dilemmas",
+    "era": "Alternate 1998 — Isolated Sub-Arctic Research Archipelago",
+    "enabled_modules": [
+      "Mod_Snowmobile_Boat",
+      "Mod_Shortwave_Radio",
+      "Mod_Cassette_Analysis",
+      "Mod_Cold_Survival"
+    ],
+    "starting_location": "harbor_diner",
+    "starting_items": [
+      "tone_3_1_4_cassette",
+      "shortwave_handset",
+      "insulated_pliers"
+    ],
+    "time_slots": ["grey_morning", "storm_noon", "aurora_dusk", "03:00"],
+    "social_axes": [
+      { "id": "trust", "label": "Trust", "min": -100, "max": 100, "default": 10 },
+      { "id": "paranoia", "label": "Paranoia", "min": 0, "max": 100, "default": 20 },
+      { "id": "solidarity", "label": "Island Solidarity", "min": -100, "max": 100, "default": 15 },
+      { "id": "warmth", "label": "Warmth", "min": -100, "max": 100, "default": 10 },
+      { "id": "secrecy", "label": "Secrecy / Discretion", "min": -100, "max": 100, "default": 0 }
+    ],
+    "world_vars": [
+      { "id": "geomagnetic_storm", "label": "Geomagnetic Interference Tier", "initial": 3 },
+      { "id": "generator_fuel", "label": "Harbor Diesel Reserve (%)", "initial": 65 },
+      { "id": "town_panic", "label": "Town Panic Index", "initial": 15 },
+      { "id": "drone_canister_dropped", "label": "Offshore Drone Canister Landed", "initial": false },
+      { "id": "glacier_beacon_heard", "label": "Sub-Glacial Beacon Detected", "initial": false }
+    ],
+    "locations": [
+      {
+        "id": "harbor_diner",
+        "name": "Maren's Harbor Diner",
+        "description": "Steamed windows, glowing neon coffee sign, and a crackling CB radio tuned to Channel 9.",
+        "connected_to": ["abandoned_lighthouse", "relay_tower_north", "geo_lab"],
+        "lore_clues": ["water_stained_logbook", "consortium_press_memo"]
+      },
+      {
+        "id": "abandoned_lighthouse",
+        "name": "North Point Lighthouse",
+        "description": "A frost-caked coastal tower housing an old Cold War shortwave transmitter desk.",
+        "connected_to": ["harbor_diner", "relay_tower_north"],
+        "lore_clues": ["numbers_station_protocol"]
+      },
+      {
+        "id": "relay_tower_north",
+        "name": "Relay Tower North",
+        "description": "Swaying steel radio mast humming furiously under green geomagnetic aurora curtains.",
+        "connected_to": ["harbor_diner", "abandoned_lighthouse", "geo_lab"],
+        "lore_clues": ["dead_air_maintenance_note"]
+      },
+      {
+        "id": "geo_lab",
+        "name": "Meridian Geophysics Annex",
+        "description": "Stacks of magnetic tape reels, humming CRT monitors, and locked core-sample freezers.",
+        "connected_to": ["harbor_diner", "relay_tower_north"],
+        "lore_clues": ["blackbox_cassette_transcript"]
+      }
+    ],
+    "factions": [
+      { "id": "island_locals", "name": "Meridian Townsfolk & Fishermen", "ethos": "Look out for each other through the polar winter." },
+      { "id": "geophysics_team", "name": "University Research Crew", "ethos": "Measure the anomaly; keep panicked rumors under wraps." },
+      { "id": "offshore_consortium", "name": "Offshore Monitoring Consortium", "ethos": "Observe the archipelago silently from beyond the pack ice." }
+    ],
+    "action_verbs": [
+      "ENTER_LOCATION",
+      "TUNE_RADIO",
+      "BROADCAST_TONE",
+      "CUT_POWER",
+      "REPAIR_RELAY",
+      "PLAY_CASSETTE"
+    ]
+  },
+  "lore": {
+    "initially_discovered": ["meridian_blackout_1998"],
+    "nodes": [
+      {
+        "id": "meridian_blackout_1998",
+        "title": "The November '98 Cutoff",
+        "kind": "historical_event",
+        "summary": "A persistent localized geomagnetic anomaly cut Meridian Island off from satellites and mainland ferries.",
+        "excerpt": "Sat-phones died on November 4th. Only low-band shortwave still punches through the aurora.",
+        "tags": ["history", "anomaly"]
+      },
+      {
+        "id": "truth_consortium_watcher",
+        "title": "Project Glass-Bell Observation",
+        "kind": "historical_event",
+        "summary": "The Offshore Consortium didn't merely get cut off—they intentionally left an undercover observer inside the Harbor Diner to log the island's reaction.",
+        "excerpt": "Field Agent 'Kestrel' reports daily via dead-drop voltage modulation on the diner espresso breaker.",
+        "tags": ["conspiracy", "truth"]
+      },
+      {
+        "id": "consortium_press_memo",
+        "title": "Official Solar-Flare Advisory",
+        "kind": "belief",
+        "summary": "A fax pinned at the diner insisting the blackout is a routine solar cycle and rescue ferries are days away.",
+        "excerpt": "Residents are advised to conserve diesel and disregard stray shortwave static.",
+        "tags": ["belief", "coverup"]
+      },
+      {
+        "id": "water_stained_logbook",
+        "title": "Water-Stained Numbers-Station Logbook",
+        "kind": "chronicle",
+        "summary": "Found behind a diner booth: lists a Cold War supply calibration frequency and 03:00 broadcast window.",
+        "excerpt": "At 03:00 sharp on 4625 kHz from the Lighthouse deck, transmit calibration tape 3-1-4 to summon the automated sea drop.",
+        "tags": ["radio", "clue"]
+      },
+      {
+        "id": "numbers_station_protocol",
+        "title": "The 03:00 Supply Drone Protocol",
+        "kind": "ritual",
+        "summary": "An autonomous offshore rig drone responds silently to the exact 4625 kHz / 3-1-4 tone sequence at 03:00.",
+        "excerpt": "No voice answers—only the whine of twin rotors emerging from the sea fog.",
+        "tags": ["protocol", "hardware"]
+      },
+      {
+        "id": "dead_air_maintenance_note",
+        "title": "Relay Technician's Warning Slip",
+        "kind": "chronicle",
+        "summary": "Scratched inside the relay fuse box: warns never to cut north tower power during a tier-3 geomagnetic storm.",
+        "excerpt": "When tower carrier noise drops to zero during peak aurora, you can hear what's broadcasting FROM UNDER THE ICE.",
+        "tags": ["clue", "glacier"]
+      },
+      {
+        "id": "sub_glacial_signal",
+        "title": "The Sub-Glacial Emergency Beacon",
+        "kind": "myth",
+        "summary": "Cutting Relay Tower North's masking carrier during peak geomagnetic activity exposes a buried 1962 distress signal.",
+        "excerpt": "Four pulses, silence, four pulses—repeating from 300 meters beneath the glacier.",
+        "tags": ["mystery", "signal"]
+      },
+      {
+        "id": "blackbox_cassette_transcript",
+        "title": "Recovered Black-Box Cassette",
+        "kind": "artifact",
+        "summary": "Magnetic tape proving the geomagnetic anomaly is being modulated artificially from offshore—and naming an island insider.",
+        "excerpt": "Voice on tape: 'Confirming Diner relay active. Locals suspect nothing.'",
+        "tags": ["evidence", "cassette"]
+      }
+    ],
+    "edges": [
+      {
+        "from": "consortium_press_memo",
+        "to": "truth_consortium_watcher",
+        "kind": "believes_distortion_of",
+        "note": "Official solar-flare memo masks active offshore monitoring."
+      },
+      {
+        "from": "water_stained_logbook",
+        "to": "numbers_station_protocol",
+        "kind": "foreshadows",
+        "note": "Logbook gives exact frequency, time, and cassette tone for silent trigger."
+      },
+      {
+        "from": "dead_air_maintenance_note",
+        "to": "sub_glacial_signal",
+        "kind": "foreshadows",
+        "note": "Fuse-box note hints that cutting power exposes the sub-glacial beacon."
+      },
+      {
+        "from": "blackbox_cassette_transcript",
+        "to": "truth_consortium_watcher",
+        "kind": "foreshadows",
+        "note": "Cassette mentions the diner relay insider."
+      }
+    ]
+  },
+  "world_state": {
+    "ripple_rules": [
+      {
+        "id": "panic_triggers_hoarding",
+        "description": "Town panic spikes past 45 -> residents hoard diesel and fuel drops 1 day later!",
+        "when": { "type": "int_gte", "var": "town_panic", "value": 45 },
+        "delay_days": 1,
+        "one_shot": true,
+        "mutations": [
+          { "type": "add_int", "var": "generator_fuel", "delta": -20 }
+        ],
+        "faction_social_effects": [
+          {
+            "faction_id": "island_locals",
+            "axis": "paranoia",
+            "delta": 20,
+            "reason": "Diesel shortages heightened winter anxiety"
+          }
+        ]
+      }
+    ]
+  },
+  "social": {
+    "npcs": [
+      {
+        "id": "maren_diner",
+        "name": "Maren Solberg",
+        "role": "Harbor Diner Owner",
+        "faction_id": "island_locals",
+        "location_id": "harbor_diner",
+        "bio": "Warm, unflappable heart of the harbor who pours endless coffee—and quietly logs every radio rumor.",
+        "initial_stats": { "trust": 25, "paranoia": 10, "solidarity": 30, "warmth": 35, "secrecy": 10 },
+        "belief_lore_id": "consortium_press_memo",
+        "action_reactions": []
+      },
+      {
+        "id": "dr_soren",
+        "name": "Dr. Soren Lind",
+        "role": "Lead Geophysicist",
+        "faction_id": "geophysics_team",
+        "location_id": "geo_lab",
+        "bio": "Sleep-deprived scientist terrified that panic will ruin his data—or that his funders lied to him.",
+        "initial_stats": { "trust": 15, "paranoia": 35, "solidarity": 5, "warmth": 0, "secrecy": 25 },
+        "action_reactions": [
+          {
+            "verb": "CUT_POWER",
+            "location_filter": "relay_tower_north",
+            "must_be_present": false,
+            "axis": "paranoia",
+            "delta": 30,
+            "memory_note": "Heard someone cut power to the north relay mast during peak aurora"
+          }
+        ]
+      },
+      {
+        "id": "harbor_master_bjorn",
+        "name": "Bjorn Halvorsen",
+        "role": "Harbor Master & Trawler Captain",
+        "faction_id": "island_locals",
+        "location_id": "harbor_diner",
+        "bio": "Gruff veteran who trusts diesel gauges and honest neighbors far more than mainland memos.",
+        "initial_stats": { "trust": 20, "paranoia": 20, "solidarity": 35, "warmth": 15, "secrecy": -5 },
+        "action_reactions": []
+      },
+      {
+        "id": "handler_voss",
+        "name": "Voice on Channel 4625",
+        "role": "Offshore Rig Controller",
+        "faction_id": "offshore_consortium",
+        "location_id": "abandoned_lighthouse",
+        "bio": "Unseen offshore supervisor coordinating Meridian's covert observation protocol.",
+        "initial_stats": { "trust": 0, "paranoia": 40, "solidarity": -20, "warmth": -10, "secrecy": 50 },
+        "action_reactions": []
+      }
+    ],
+    "relations": [
+      {
+        "from_npc": "harbor_master_bjorn",
+        "to_npc": "dr_soren",
+        "kind": "distrusts",
+        "ripple_weight": -0.5,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "harbor_master_bjorn",
+        "to_npc": "maren_diner",
+        "kind": "faction_peer",
+        "ripple_weight": 0.6,
+        "delay_days": 1,
+        "hidden": false
+      },
+      {
+        "from_npc": "maren_diner",
+        "to_npc": "handler_voss",
+        "kind": "secret_ally",
+        "ripple_weight": 0.75,
+        "delay_days": 1,
+        "hidden": true
+      }
+    ]
+  },
+  "silent_triggers": [
+    {
+      "id": "silent_0300_numbers_drone",
+      "title": "The 03:00 Sea-Fog Drop",
+      "lore_node_id": "numbers_station_protocol",
+      "ordered": true,
+      "steps": [
+        {
+          "verb": "TUNE_RADIO",
+          "target": "freq_4625",
+          "location": "abandoned_lighthouse",
+          "time_slot": "03:00"
+        },
+        {
+          "verb": "BROADCAST_TONE",
+          "item": "tone_3_1_4_cassette",
+          "location": "abandoned_lighthouse",
+          "time_slot": "03:00"
+        }
+      ],
+      "intentional_narration": "Matching the water-stained logbook to the second, you transmit tape 3-1-4 on 4625 kHz. Five minutes later, twin rotors slice the sleet—an unmarked sea-drone drops a sealed Consortium canister onto the frozen airstrip!",
+      "accidental_narration": "Static dies across every band as your midnight tone finishes. Out of the freezing fog, an unmarked autonomous drone descends without a word, drops a locked aluminum canister on the ice, and vanishes back toward open water.",
+      "effects": [
+        { "type": "set_world_var", "var": "drone_canister_dropped", "value": true },
+        { "type": "discover_lore", "lore_id": "numbers_station_protocol" },
+        { "type": "discover_lore", "lore_id": "blackbox_cassette_transcript" },
+        { "type": "set_quest_state", "quest": "offshore_canister_mystery", "state": "active" },
+        { "type": "give_item", "item": "consortium_cipher_key" }
+      ]
+    },
+    {
+      "id": "silent_dead_air_glacier",
+      "title": "What Broadcasts Beneath the Ice",
+      "lore_node_id": "sub_glacial_signal",
+      "ordered": false,
+      "steps": [
+        {
+          "verb": "CUT_POWER",
+          "location": "relay_tower_north"
+        }
+      ],
+      "extra_condition": { "type": "world_var_gte", "var": "geomagnetic_storm", "value": 3 },
+      "intentional_narration": "Just as the fuse-box warning hinted, killing the masking carrier during peak aurora leaves dead silence—broken by four unmistakable rhythmic pulses rising from beneath the glacier.",
+      "accidental_narration": "The relay tower goes dark—and your pocket handset abruptly screams with a rhythmic 1962 distress signal that seems to be coming from directly beneath the island's glacier.",
+      "effects": [
+        { "type": "set_world_var", "var": "glacier_beacon_heard", "value": true },
+        { "type": "discover_lore", "lore_id": "sub_glacial_signal" },
+        { "type": "set_quest_state", "quest": "echoes_under_ice", "state": "active" }
+      ]
+    }
+  ],
+  "storylets": [
+    {
+      "id": "channel_9_tape_dilemma",
+      "title": "Static on Channel 9",
+      "kind": "main_quest",
+      "npc_id": "harbor_master_bjorn",
+      "location_id": "harbor_diner",
+      "priority": 100,
+      "repeatable": false,
+      "prompt": "You intercepted a garbled magnetic recording near the harbor pier suggesting the mainland blackout isn't natural. Everyone in the diner is waiting to see what you do.",
+      "condition": { "type": "day_gte", "day": 1 },
+      "choices": [
+        {
+          "id": "share_quietly_with_soren",
+          "label": "Slip the tape privately to Dr. Soren at the Geophysics Lab",
+          "outcome_text": "Soren locks the door behind you—relieved you didn't spark harbor panic, he starts trusting your discretion.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "dr_soren", "axis": "trust", "delta": 35, "reason": "Handled anomaly tape with discretion", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "dr_soren", "axis": "secrecy", "delta": 30, "reason": "Kept tape off public radio", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "dr_soren", "axis": "paranoia", "delta": -15, "reason": "Acted calmly under pressure", "propagate_ripples": false }
+          ]
+        },
+        {
+          "id": "broadcast_on_channel_9",
+          "label": "Broadcast the raw recording live over Channel 9 to every boat in the harbor",
+          "outcome_text": "Bjorn slams the table in fierce solidarity—every trawler crew hears the truth, while town panic spikes overnight.",
+          "effects": [
+            { "type": "change_npc_stat", "npc": "harbor_master_bjorn", "axis": "solidarity", "delta": 40, "reason": "Told the island the unfiltered truth", "propagate_ripples": true },
+            { "type": "change_npc_stat", "npc": "harbor_master_bjorn", "axis": "trust", "delta": 30, "reason": "Refused to hide secrets from locals", "propagate_ripples": true },
+            { "type": "add_world_var_int", "var": "town_panic", "delta": 35 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soren_locked_freezer_vault",
+      "title": "Dr. Soren's Hidden Core Logs",
+      "kind": "npc_side_quest",
+      "npc_id": "dr_soren",
+      "location_id": "geo_lab",
+      "priority": 85,
+      "repeatable": false,
+      "prompt": "With high Trust, proven Discretion, and lowered Paranoia, Dr. Soren unlocks his private CRT terminal and reveals why the Consortium really funded Meridian.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "npc_stat_gte", "npc": "dr_soren", "axis": "trust", "value": 45 },
+          { "type": "npc_stat_gte", "npc": "dr_soren", "axis": "secrecy", "value": 40 },
+          { "type": "npc_stat_lte", "npc": "dr_soren", "axis": "paranoia", "value": 30 }
+        ]
+      },
+      "choices": [
+        {
+          "id": "decode_diner_telemetry",
+          "label": "Cross-reference his telemetry logs against harbor power draws",
+          "outcome_text": "An encrypted dead-drop signal has been pulsing every night from the breaker panel inside Maren's Harbor Diner!",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "truth_consortium_watcher" },
+            { "type": "set_quest_state", "quest": "unmask_kestrel", "state": "active" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canister_cipher_decryption",
+      "title": "Opening the Offshore Canister",
+      "kind": "silent_quest_followup",
+      "npc_id": "harbor_master_bjorn",
+      "location_id": "abandoned_lighthouse",
+      "priority": 90,
+      "repeatable": false,
+      "prompt": "With the Consortium canister recovered from the silent 03:00 sea-fog drop, its shipping manifest names an active insider inside the harbor.",
+      "condition": {
+        "type": "all",
+        "conditions": [
+          { "type": "world_var_eq", "var": "drone_canister_dropped", "value": true },
+          { "type": "has_item", "item": "consortium_cipher_key" }
+        ]
+      },
+      "choices": [
+        {
+          "id": "decrypt_manifest",
+          "label": "Decrypt the manifest using the canister cipher key",
+          "outcome_text": "Callsign 'Kestrel' is signed in familiar handwriting—the same neat script on Maren's diner specials board.",
+          "effects": [
+            { "type": "discover_lore", "lore_id": "truth_consortium_watcher" },
+            { "type": "set_quest_state", "quest": "offshore_canister_mystery", "state": "completed" }
+          ]
+        }
+      ]
+    }
+  ],
+  "plot_twists": [
+    {
+      "id": "twist_maren_is_kestrel",
+      "title": "Callsign Kestrel: The Diner Wire",
+      "secret_from_npc": "maren_diner",
+      "secret_to_npc": "handler_voss",
+      "condition": {
+        "type": "any",
+        "conditions": [
+          { "type": "lore_discovered", "lore_id": "truth_consortium_watcher" },
+          { "type": "world_var_lte", "var": "generator_fuel", "value": 45 }
+        ]
+      },
+      "reveal_narration": "During the midnight voltage dip, the coffee urn stays weirdly warm—wired into a concealed burst-transmitter! Friendly Maren Solberg is Callsign Kestrel, secretly reporting Meridian's every move to Offshore Controller Voss.",
+      "effects": [
+        { "type": "set_quest_state", "quest": "confront_kestrel", "state": "active" },
+        { "type": "change_npc_stat", "npc": "maren_diner", "axis": "trust", "delta": -50, "reason": "Unmasked as Offshore Consortium observer", "propagate_ripples": false },
+        { "type": "change_npc_stat", "npc": "harbor_master_bjorn", "axis": "paranoia", "delta": 35, "reason": "Shocked that Maren was reporting to the Consortium", "propagate_ripples": false }
+      ]
+    }
+  ]
+}
