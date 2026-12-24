@@ -1,0 +1,57 @@
+name: CI & Engine Addon Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain + Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Run Rust unit & 6-world integration tests
+        run: cargo test --workspace
+
+      - name: Run 6-world Lore Consistency Linter & Persona Demo
+        run: cargo run -p chronicle-cli -- demo
+
+      - name: Build native Rust GDExtension (Linux + Android arm64-v8a / armeabi-v7a)
+        run: |
+          cargo build --release -p chronicle-gdext-bridge -p chronicle-cli
+          mkdir -p godot/chronicle-shell/bin/linux
+          cp target/release/libchronicle_gdext_bridge.so godot/chronicle-shell/bin/linux/
+          ./scripts/build_android_gdext.sh
+
+      - name: Install Godot 4.7.2-stable & run live Rust GDExtension test suite
+        run: |
+          curl -sSL -o /tmp/godot.zip https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -qo /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.7.2-stable_linux.x86_64
+          python3 scripts/validate_godot_project.py
+          /tmp/godot/Godot_v4.7.2-stable_linux.x86_64 --headless --path godot/chronicle-shell -s res://tests/run_godot_tests.gd
+
+      - name: Package versioned Godot 4.7 addon zip on tag push
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ./scripts/package_godot_addon.sh "${TAG}"
+          cp target/release/chronicle-cli "build/chronicle-cli-linux-x86_64-${TAG}"
+
+      - name: Publish GitHub Release for separate game projects
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/chronicle-engine-addon-*.zip
+            build/chronicle-cli-linux-x86_64-*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

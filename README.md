@@ -41,8 +41,24 @@ cargo run -p chronicle-cli -- play worlds/sea_of_ash_and_bronze/world.json
 cargo run -p chronicle-cli -- play worlds/canopy_of_salt_and_glass/world.json
 cargo run -p chronicle-cli -- play worlds/station_meridian/world.json
 
-# 4. Open the 3D Android shell in Godot 4.7.2
-# Open: godot/chronicle-shell/project.godot
-# (Optional) Build Android .so binaries with Android NDK:
+# 4. Build native Linux + Android (arm64-v8a & armeabi-v7a) Rust GDExtension & run live Godot 4.7.2 tests
+cargo build --release -p chronicle-gdext-bridge
+mkdir -p godot/chronicle-shell/bin/linux
+cp target/release/libchronicle_gdext_bridge.so godot/chronicle-shell/bin/linux/
 ./scripts/build_android_gdext.sh
+godot --headless --path godot/chronicle-shell -s res://tests/run_godot_tests.gd
+
+# 5. Export signed dual-arch Android APK (with embedded Rust arm64-v8a & armeabi-v7a .so)
+godot --headless --path godot/chronicle-shell --export-debug "Android" ../../build/chronicle-shell-debug.apk
 ```
+
+## Multi-Project Game Architecture & Engine Updates
+
+Keep **`chronicle-engine`** as the lean engine repository, and create **one separate Godot project / GitHub repo per game** (e.g., `sea-of-ash-and-bronze`, `station-meridian`, `canopy-of-salt-and-glass`) so 3D models, textures, audio, Play Store signing keys, and release schedules stay isolated.
+
+1. **Release an Engine Version**: Tag a SemVer release (e.g., `git tag v0.1.0 && git push --tags`). [`.github/workflows/ci-and-release.yml`](.github/workflows/ci-and-release.yml) runs all Rust + live Godot 4.7.2 GDExtension tests, builds Linux + Android `.so` binaries, packages `chronicle-engine-addon-v0.1.0.zip` (`addons/chronicle_engine/`), and publishes a GitHub Release.
+2. **Update Any Game Project Safely**: Each game repo pins an engine tag and updates on demand with one command:
+   ```bash
+   ./scripts/update_chronicle_engine.sh v0.2.0
+   ```
+   Games never silently break when you evolve the engine—each game upgrades explicitly when ready and re-validates with `chronicle-cli lint`.

@@ -1,9 +1,11 @@
-//! Thin Godot 4.7.2 GDExtension / FFI Bridge (`gdext` `api-4-7`) for `chronicle-core`.
+//! Native Godot 4.7.2 GDExtension Bridge (`ChronicleWorldNode`) wrapping `chronicle-core`.
 //!
-//! When building the Android 3D app with `godot-rust` (`godot = { version = "0.5.5", features = ["api-4-7"] }`),
-//! a `#[derive(GodotClass)]` wrapper simply delegates signals/methods to `ChronicleBridge`.
-//! Keeping this bridge thin ensures 100% of world-graph logic stays memory-safe and testable
-//! outside the 3D editor.
+//! Exposes both:
+//! 1. Pure Rust `ChronicleBridge` (unit-testable without launching Godot), and
+//! 2. Official Godot 4.7.2 C-ABI entry symbol `gdext_rust_init` (`gdext_ffi.rs`),
+//!    registering `ChronicleWorldNode` directly in Godot's `ClassDB` with zero external crates.
+
+pub mod gdext_ffi;
 
 use std::collections::BTreeMap;
 
@@ -13,7 +15,7 @@ use chronicle_core::{
 };
 use chronicle_json::JsonValue;
 
-/// Stateful handle designed to sit inside a Godot 4.7 `ChronicleWorldNode` (`#[derive(GodotClass)]`).
+/// Stateful handle owned by Godot 4.7's `ChronicleWorldNode`.
 pub struct ChronicleBridge {
     engine: ChronicleEngine,
 }
@@ -36,6 +38,24 @@ impl ChronicleBridge {
 
     pub fn current_time_slot(&self) -> &str {
         self.engine.current_time_slot()
+    }
+
+    pub fn current_day(&self) -> u32 {
+        self.engine.day
+    }
+
+    pub fn set_time_slot(&mut self, slot: &str) -> bool {
+        self.engine.set_time_slot(slot)
+    }
+
+    pub fn move_to_json(&mut self, location_id: &str) -> Result<String, String> {
+        let report = self.engine.move_to(location_id)?;
+        Ok(step_report_to_json(&report))
+    }
+
+    pub fn discover_lore_json(&mut self, lore_id: &str) -> Result<String, String> {
+        let report = self.engine.discover_lore(lore_id)?;
+        Ok(step_report_to_json(&report))
     }
 
     pub fn advance_time_slot_json(&mut self) -> String {
@@ -66,7 +86,40 @@ impl ChronicleBridge {
         JsonValue::Array(arr).to_json_string()
     }
 
-    /// Called by any Godot 4.7 3D module (e.g., `ModShortwaveRadio`, `ModSailingCoastal`)
+    /// Returns JSON array of currently unlocked Storylets and their available choices.
+    pub fn available_storylets_json(&self) -> String {
+        let arr: Vec<JsonValue> = self
+            .engine
+            .available_storylets()
+            .into_iter()
+            .map(|st| {
+                let mut m = BTreeMap::new();
+                m.insert("id".into(), JsonValue::String(st.id.clone()));
+                m.insert("title".into(), JsonValue::String(st.title.clone()));
+                m.insert("prompt".into(), JsonValue::String(st.prompt.clone()));
+                let choices: Vec<JsonValue> = st
+                    .choices
+                    .iter()
+                    .filter(|c| {
+                        c.condition
+                            .as_ref()
+                            .is_none_or(|cond| self.engine.eval_condition(cond))
+                    })
+                    .map(|c| {
+                        let mut cm = BTreeMap::new();
+                        cm.insert("id".into(), JsonValue::String(c.id.clone()));
+                        cm.insert("label".into(), JsonValue::String(c.label.clone()));
+                        JsonValue::Object(cm)
+                    })
+                    .collect();
+                m.insert("choices".into(), JsonValue::Array(choices));
+                JsonValue::Object(m)
+            })
+            .collect();
+        JsonValue::Array(arr).to_json_string()
+    }
+
+    /// Called by any Godot 4.7 3D module (e.g., `ModShortwaveRadio`, `ModRitualOffering`)
     /// when the player performs a physical/systemic action. Returns JSON for UI/VFX reactions.
     pub fn emit_action_json(
         &mut self,
@@ -223,6 +276,7 @@ mod tests {
         let mut bridge = load_bridge("worlds/canopy_of_salt_and_glass/world.json");
         assert_eq!(bridge.world_id(), "canopy_of_salt_and_glass");
         assert_eq!(bridge.current_time_slot(), "sun_rise");
+        assert_eq!(bridge.current_day(), 1);
 
         // At sun_rise, both Sable and Lin are scheduled at mangrove_terrace
         let npcs_json = bridge.npcs_at_current_location_json();
